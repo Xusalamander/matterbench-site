@@ -11,7 +11,11 @@
     if (!R) return;
     root.classList.add("has-replay");
     const label = $("[data-replay-label]");
-    if (label) label.textContent = R.label;
+    const lang = () => (window.MBLang ? window.MBLang.get() : "en");
+    const UI = { en: { pause: "Pause", resume: "Resume", replay: "Replay" }, zh: { pause: "暂停", resume: "继续", replay: "重播" } };
+    const ui = (k) => (UI[lang()] || UI.en)[k];
+    const nameOf = (s) => (lang() === "en" && s.name_en ? s.name_en : s.name);
+    const chatOf = (s) => (lang() === "en" && s.chat_en ? s.chat_en : s.chat);
     const pat = S.data.pattern, N = pat.rows.length;
     const color = (ch) => ch === "." ? null : pat.palette[Number(ch) - 1];
     const board = panel.querySelector(".sc-board"), cells = [];
@@ -28,12 +32,18 @@
     const chips = R.steps.map((s, k) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = `<b>${k + 1}</b>${s.name}`;
+      b.innerHTML = `<b>${k + 1}</b><span></span>`;
       b.addEventListener("click", () => play(k));
       stepsEl.appendChild(b);
       return b;
     });
-    let clock = 0, paused = false, gen = 0, waiters = [], prev = null;
+    function labels() {
+      if (label) label.textContent = lang() === "en" && R.label_en ? R.label_en : R.label;
+      chips.forEach((c, k) => { c.querySelector("span").textContent = nameOf(R.steps[k]); });
+      toggle.textContent = ui(paused ? "resume" : "pause");
+      restart.textContent = ui("replay");
+    }
+    let clock = 0, paused = false, gen = 0, waiters = [], prev = null, cur = -1;
     const STOP = {};
     function tick(now) {
       if (prev !== null && !paused) clock += now - prev;
@@ -112,7 +122,7 @@
       const g = ++gen;
       paused = false;
       root.classList.remove("is-paused", "is-done");
-      toggle.textContent = "暂停";
+      toggle.textContent = ui("pause");
       msgs.textContent = "";
       panel.hidden = true;
       cells.forEach((c) => {
@@ -123,14 +133,14 @@
       try {
         for (let k = 0; k < R.steps.length; k++) {
           const s = R.steps[k], instant = k < from || reduce;
-          if (!instant) mark(k);
-          for (const [who, text] of s.chat) await say(g, who, text, instant);
+          if (!instant) { mark(k); cur = k; }
+          for (const [who, text] of chatOf(s)) await say(g, who, text, instant);
           await act(g, s.do, instant);
           await wait(g, 900, instant);
         }
         mark(R.steps.length - 1, true);
         root.classList.add("is-done");
-        toggle.textContent = "暂停";
+        cur = R.steps.length;
       } catch (e) {
         if (e !== STOP) throw e;
       }
@@ -139,9 +149,12 @@
       if (root.classList.contains("is-done")) return;
       paused = !paused;
       root.classList.toggle("is-paused", paused);
-      toggle.textContent = paused ? "继续" : "暂停";
+      toggle.textContent = ui(paused ? "resume" : "pause");
     });
     restart.addEventListener("click", () => play(0));
+    labels();
+    // switching language re-plays what was already shown in the new language and carries on from the current step
+    window.addEventListener("mb:lang", () => { labels(); if (cur >= 0) play(Math.min(cur, R.steps.length)); });
     const io = new IntersectionObserver((es) => {
       if (es[0].isIntersecting) {
         io.disconnect();

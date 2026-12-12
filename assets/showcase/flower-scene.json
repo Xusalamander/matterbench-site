@@ -54,7 +54,12 @@
           ["me", "我想做一朵会转、还会发光的花。"],
           ["ai", "好,先在拼豆面板上画花。我画了一版,你看看。"]
         ],
-        "do": { "panel": "draft" }
+        "do": { "panel": "draft" },
+        "name_en": "Draw",
+        "chat_en": [
+          ["me", "I want a flower that turns and glows."],
+          ["ai", "Sure. Let's draw it on the bead panel first. Here's a draft."]
+        ]
       },
       {
         "name": "改颜色",
@@ -62,7 +67,12 @@
           ["me", "花心想要黄色,中间带点橙。"],
           ["ai", "改好了:红花瓣、黄橙花心、绿茎叶,共 74 颗豆。"]
         ],
-        "do": { "panel": "final" }
+        "do": { "panel": "final" },
+        "name_en": "Recolour",
+        "chat_en": [
+          ["me", "Make the centre yellow, with a bit of orange."],
+          ["ai", "Done: red petals, a yellow-orange centre, green stem and leaves. 74 beads."]
+        ]
       },
       {
         "name": "搭转动座",
@@ -70,7 +80,12 @@
           ["me", "怎么让它转起来?"],
           ["ai", "立一根圆棒当轴,套两个卡扣,再装一根扁条,就是转动座。"]
         ],
-        "do": { "show": [1, 2, 3, 0] }
+        "do": { "show": [1, 2, 3, 0] },
+        "name_en": "Turn base",
+        "chat_en": [
+          ["me", "How do I make it turn?"],
+          ["ai", "Stand a rod up as the axle, add two clips and a strip. That's your turn base."]
+        ]
       },
       {
         "name": "装上去",
@@ -78,7 +93,12 @@
           ["ai", "把花熨成一片,夹进连接座,插到转动座上。"],
           ["me", "装好了!"]
         ],
-        "do": { "show": [4] }
+        "do": { "show": [4] },
+        "name_en": "Mount",
+        "chat_en": [
+          ["ai", "Fuse the beads into one piece, clip it into the mount and plug it onto the turn base."],
+          ["me", "Done!"]
+        ]
       },
       {
         "name": "点亮",
@@ -86,7 +106,12 @@
           ["me", "再让它亮起来。"],
           ["ai", "在花后面放一盏 8×8 灯板,光会透过每颗豆。"]
         ],
-        "do": { "show": [5], "light": true }
+        "do": { "show": [5], "light": true },
+        "name_en": "Light up",
+        "chat_en": [
+          ["me", "Now make it glow."],
+          ["ai", "Put an 8×8 LED panel behind the flower. The light shines through every bead."]
+        ]
       },
       {
         "name": "转一转",
@@ -94,8 +119,14 @@
           ["ai", "检查过了:转一整圈不会碰到灯。拨一下试试。"],
           ["me", "它转起来了,还在发光!"]
         ],
-        "do": { "spin": true }
+        "do": { "spin": true },
+        "name_en": "Spin",
+        "chat_en": [
+          ["ai", "Checked: a full turn won't hit the lamp. Give it a spin."],
+          ["me", "It turns, and it glows!"]
+        ]
       }
-    ]
+    ],
+    "label_en": "Replay · example chat"
   }
 }
