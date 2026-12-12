@@ -338,20 +338,28 @@ a.partner:hover { border-color: var(--teal); }
 .s-research em { border: 1px dashed rgba(255, 255, 255, .3); color: #9CA1AA; }
 
 .principles { padding: 88px 0; }
-.pr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; margin-top: 24px; }
-.cycle { margin: 0; }
-.cycle svg { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
-.cy-n circle { fill: #FFFFFF; stroke: #1F8FA6; stroke-width: 2; }
-.cy-n text { font: 700 17px var(--font); fill: #16181D; }
-.cy-n .cy-e, .cy-ce { font: 500 11px var(--mono); fill: #6B7079; }
-.cy-c { font: 800 22px var(--font); fill: #16181D; }
-.principles-sub { font-size: 20px; margin: 0 0 16px; }
-.principles-sub small { font: 500 13px var(--mono); color: var(--text-2); margin-left: 10px; }
-.tenets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tenets li { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.tenets svg { grid-row: span 2; width: 40px; height: 40px; padding: 8px; border-radius: 10px; background: rgba(31, 143, 166, .1); fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.tenets b { font-size: 16px; }
-.tenets span { font-size: 13.5px; color: var(--text-2); }
+.principles-sub { font-size: 20px; margin: 48px 0 16px; }
+.pr-lead { font-size: 18px; max-width: 760px; margin-top: 16px; }
+.dim4 { margin: 28px 0 0; }
+.dim4 svg { width: 100%; max-width: 760px; height: auto; }
+.dim4 figcaption { font-size: 13px; color: var(--text-2); margin-top: 8px; }
+.d4-panel { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.d4-k { font: 700 14px var(--mono); fill: #1F8FA6; }
+.d4-s { font: 500 15px var(--font); fill: #6B7079; }
+.d4-solid { fill: #16181D; }
+.d4-path { stroke: #1F8FA6; stroke-width: 2; fill: none; }
+.d4-hub rect { fill: #C6F04A; stroke: #16181D; stroke-width: 1.5; }
+.d4-st rect { fill: #FFFFFF; stroke: #1F8FA6; stroke-width: 2; }
+.d4-next rect { stroke-dasharray: 5 4; }
+.d4-hub text, .d4-st text { font: 700 16px var(--font); fill: #16181D; }
+.articles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.articles li { padding: 16px 18px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.articles i { display: block; font: 700 12px var(--mono); font-style: normal; color: var(--teal); margin-bottom: 4px; }
+.articles b { display: block; font-size: 17px; line-height: 1.35; margin-bottom: 6px; }
+.articles p { font-size: 14px; line-height: 1.55; margin: 0 0 10px; }
+.articles .veto { margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--text-2); font-size: 13.5px; }
+.articles .veto::before { content: "\2715\00a0"; color: var(--orange); font-weight: 700; }
+.pr-note { font-size: 14.5px; color: var(--text-2); max-width: 820px; margin-top: 18px; }
 .manifesto { margin: 56px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(--lime); }
 .manifesto p { font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; margin: 0 0 6px; }
 .manifesto .en { font-size: 15px; font-weight: 400; }
@@ -362,9 +370,9 @@ a.partner:hover { border-color: var(--teal); }
   .eco-arrow { transform: rotate(90deg); }
   .eco-hub { width: 140px; height: 140px; }
   .shifts, .stages { grid-template-columns: 1fr; }
-  .pr-grid { grid-template-columns: 1fr; gap: 32px; }
+  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 640px) { .tenets { grid-template-columns: 1fr; } .shifts li { justify-content: flex-start; } }
+@media (max-width: 640px) { .articles { grid-template-columns: 1fr; } .d4-k, .d4-s, .d4-hub text, .d4-st text { font-size: 22px; } .shifts li { justify-content: flex-start; } }
 
 /* ---- language: one block per language, the other hidden (assets/lang.js sets data-lang) ---- */
 html[data-lang="en"] [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display: none !important; }
@@ -376,7 +384,5 @@ html[data-lang="en"] [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display
 .about-team { color: #C9CCD2; font-size: 16px; margin: 14px 0 0; max-width: 760px; }
 .demo-text .fine { font-size: 13px; color: var(--text-2); margin-top: -6px; }
 .partner h3 { margin-bottom: 8px; }
-.cy-n tspan[data-l="en"] { font-size: 13.5px; }
-.cy-c tspan[data-l="en"] { font-size: 20px; }
 .eco-hub > span { font-size: 15px; margin-top: 6px; }
 @media (max-width: 640px) { .hide-xs { display: none !important; } }
