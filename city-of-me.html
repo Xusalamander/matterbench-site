@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en" data-lang="en"
   data-title-en="City of Me · A bead calendar · MatterBench" data-title-zh="City of Me · 拼豆心情日历 · MatterBench"
-  data-desc-en="A 10 × 10 bead board made from your four-letter type and the month, with 12 lights for four moods. Log a mood each day of 2027."
-  data-desc-zh="一块 10 × 10 的拼豆板,由你的四位人格类型和月份拼成,12 颗灯对应 4 种心情。2027 年每天记一种心情。">
+  data-desc-en="Design a 10 × 10 bead board, place twelve lights for four moods, and watch each month grow into a building of real 5 mm beads."
+  data-desc-zh="自己设计 10 × 10 拼豆板,放好 4 种心情的 12 颗灯,看每个月长成一栋真实 5 mm 拼豆的楼。">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>City of Me · A bead calendar · MatterBench</title>
-<meta name="description" content="A 10 × 10 bead board made from your four-letter type and the month, with 12 lights for four moods. Log a mood each day of 2027.">
+<meta name="description" content="Design a 10 × 10 bead board, place twelve lights for four moods, and watch each month grow into a building of real 5 mm beads.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script src="assets/lang.js"></script>
 <style>
 :root{--ink:#16181D;--paper:#F6F6F2;--card:#FFFFFF;--text:#16181D;--text-2:#6B7079;--line:#E3E3DE;--teal:#1F8FA6;--lime:#C6F04A;
 --font:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace}
 html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:none!important}
+[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
@@ -55,22 +56,48 @@ h1 b{color:var(--lime);font-weight:850}
 .row{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .lbtn{border:1px solid rgba(255,255,255,.22);background:transparent;color:#EDEDE8;border-radius:999px;padding:7px 14px;font:600 13px var(--font)}
 .lbtn:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.lbtn[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
 .saved{font-size:12px;color:#9CA1AA}
 
 .boardwrap{max-width:440px;margin:0 auto;width:100%}
-.board{background:#4A4E57;border-radius:14px;padding:4%;display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(2px,.6vw,6px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.board{background:#4A4E57;border-radius:14px;padding:4%;display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(2px,.6vw,6px);box-shadow:0 30px 80px rgba(0,0,0,.4);touch-action:none;user-select:none}
+.board.editing{cursor:crosshair}
 .px{aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center}
 .px::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.22)}
+.px.empty{background:transparent!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)!important}
+.px.empty::after{display:none}
 .px.led{z-index:1}
 .bcap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font:600 12px var(--mono);color:#9CA1AA;flex-wrap:wrap}
 .bcap b{color:#EDEDE8}
-.mix{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font:600 12.5px var(--mono);color:#9CA1AA;flex-wrap:wrap;min-height:28px}
+.mix{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font:600 12.5px var(--mono);color:#9CA1AA;flex-wrap:wrap;min-height:28px}
 .mix .sw{display:inline-flex;align-items:center;gap:6px}
 .mix .sw i{width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.15)}
 
-.cal{padding:52px 0 40px}
+.editor{margin-top:14px;background:#1C1E24;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.ed-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ed-top .sp{flex:1}
+.ibtn{border:1px solid rgba(255,255,255,.14);background:transparent;color:#EDEDE8;border-radius:9px;min-width:34px;height:34px;padding:0 10px;font:600 12.5px var(--font)}
+.ibtn:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.ibtn[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.palette{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:10px}
+.sw-btn{aspect-ratio:1;border-radius:50%;border:2px solid transparent;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sw-btn[aria-pressed=true]{border-color:var(--lime);transform:scale(1.12)}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.lights .opt{padding:7px 8px}
+.ed-hint{font-size:12px;color:#9CA1AA;margin:8px 0 0;min-height:18px}
+
+.build{padding:52px 0 8px}
+.build-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.panel h3{margin:0;font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:4px 8px;align-items:center;flex-wrap:wrap}
+.bstat{display:block;font:600 12px var(--mono);color:var(--text-2);margin-top:4px}
+.panel canvas{display:block;width:100%;height:auto;margin-top:10px;background:var(--paper);border-radius:12px}
+.panel .tiny{font-size:12px;color:var(--text-2);margin:10px 0 0}
+.panel .tbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px var(--font)}
+.panel .tbtn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal{padding:40px 0 40px}
 .cal-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.cal h2,.how h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0}
+.cal h2,.how h2,.build h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0}
 .cal-head small{font:12px var(--mono);color:var(--text-2)}
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .month{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
@@ -88,16 +115,16 @@ h1 b{color:var(--lime);font-weight:850}
 .day .d3{display:flex;gap:1.5px}.day .d3 i{width:5px;height:5px;border-radius:50%;background:#E4E3DE}
 .day.empty{visibility:hidden;pointer-events:none}
 .how{padding:20px 0 64px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--text-2);font-size:14px}
 .card table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.card td{padding:4px 0;color:var(--text-2);border-bottom:1px solid var(--line)}.card td:first-child{color:var(--text);font-weight:600;white-space:nowrap;padding-right:10px}
 .note{color:var(--text-2);font-size:13px;margin:18px 0 0}
 footer{background:var(--ink);color:#6F747D;font-size:13px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-@media(max-width:1000px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.grid{grid-template-columns:1fr;grid-template-areas:"head" "board" "ctrl";row-gap:10px}.boardwrap{max-width:340px}.cards{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.mark span,.hide-sm{display:none}.opts{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}.stage{padding:30px 0 40px}.lead{font-size:15px}.months{gap:6px}.month{padding:8px 5px;border-radius:12px}.mhead svg{width:30px;height:30px}.mcount{display:none}footer .wrap{flex-direction:column}}
+@media(max-width:1000px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.grid{grid-template-columns:1fr;grid-template-areas:"head" "board" "ctrl";row-gap:10px}.boardwrap{max-width:400px}.months{grid-template-columns:repeat(2,minmax(0,1fr))}.build-grid{grid-template-columns:1fr}.build-grid .panel:first-child canvas{max-width:340px;margin-left:auto;margin-right:auto}}
+@media(max-width:640px){.mark span,.hide-sm{display:none}.opts{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}.lights{grid-template-columns:1fr 1fr}.palette{gap:3px}.stage{padding:30px 0 40px}.lead{font-size:15px}.months{gap:6px}.month{padding:8px 5px;border-radius:12px}.mhead svg{width:30px;height:30px}.mcount{display:none}.cards{grid-template-columns:1fr}footer .wrap{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
@@ -115,7 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="g-head">
     <span class="kicker"><span data-l="en">Pixel alchemy · 2027</span><span data-l="zh">像素炼金 · 2027</span></span>
     <h1>City of <b>Me</b></h1>
-    <p class="lead"><span data-l="en">A 10 × 10 bead board: the border spells your four-letter type, the middle is the month. Twelve lights sit behind it, three for each mood. Log one mood a day.</span><span data-l="zh">一块 10 × 10 的拼豆板:外圈拼出你的四位人格类型,中间是月份图案。板后面有 12 颗灯,每种心情 3 颗。每天记一种心情。</span></p>
+    <p class="lead"><span data-l="en">Design your own 10 × 10 bead board and place its twelve lights, three for each mood. Log one mood a day: the lights come on, and the day becomes one layer of the month's building.</span><span data-l="zh">自己设计 10 × 10 的拼豆板,放好 12 颗灯,每种心情 3 颗。每天记一种心情:灯会亮起来,这一天也会变成这个月那栋楼的一层。</span></p>
   </div>
   <div class="g-ctrl">
     <div class="q"><i>1</i><span data-l="en">Four-letter type</span><span data-l="zh">四位人格类型</span></div>
@@ -130,7 +157,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="board" id="board" role="img"></div>
     <div class="bcap" id="bcap"></div>
     <div class="mix" id="mix"></div>
+    <div class="editor">
+      <div class="ed-top">
+        <button class="ibtn" data-tool="view" aria-pressed="true"><span data-l="en">Light up</span><span data-l="zh">点亮</span></button>
+        <button class="ibtn" data-tool="paint"><span data-l="en">Paint</span><span data-l="zh">画</span></button>
+        <button class="ibtn" data-tool="erase"><span data-l="en">Erase</span><span data-l="zh">擦</span></button>
+        <button class="ibtn" data-tool="light"><span data-l="en">Place lights</span><span data-l="zh">放灯</span></button>
+        <span class="sp"></span>
+        <button class="ibtn" id="undo" aria-label="Undo">↶</button>
+        <button class="ibtn" id="redo" aria-label="Redo">↷</button>
+        <button class="ibtn" id="reset"><span data-l="en">Reset month</span><span data-l="zh">恢复本月</span></button>
+      </div>
+      <div class="palette" id="palette" hidden></div>
+      <div class="lights" id="lights" hidden></div>
+      <p class="ed-hint" id="edHint"></p>
+    </div>
   </div></div>
+</div></section>
+
+<section class="build"><div class="wrap">
+  <span class="kicker"><span data-l="en">Live building</span><span data-l="zh">实时的楼</span></span>
+  <h2><span data-l="en">Every day adds a layer</span><span data-l="zh">每天加一层</span></h2>
+  <div class="build-grid">
+    <div class="panel"><h3><span id="bTitle"></span></h3><small class="bstat" id="bStat"></small><canvas id="monthCv" width="300" height="440"></canvas><p class="tiny"><span data-l="en">Each layer is your board, 5 mm tall. On a logged day, the beads behind its lit lights are swapped for that mood's bead colour. Pale layers are days not logged yet.</span><span data-l="zh">每一层就是你的板,高 5 mm。记了心情的那天,亮着的灯所在的豆换成这种心情的豆色。浅色的层是还没记的日子。</span></p></div>
+    <div class="panel"><h3><span><span data-l="en">My city this year</span><span data-l="zh">我的年度城市</span></span><button class="tbtn" id="demo" aria-pressed="false"></button></h3><canvas id="cityCv" width="760" height="440"></canvas><p class="tiny" id="cityStat"></p></div>
+  </div>
 </div></section>
 
 <section class="cal"><div class="wrap">
@@ -139,90 +190,99 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </div></section>
 
 <section class="how"><div class="wrap">
-  <span class="kicker"><span data-l="en">How the board works</span><span data-l="zh">这块板怎么读</span></span>
-  <h2><span data-l="en">100 beads, 12 lights</span><span data-l="zh">100 颗豆,12 颗灯</span></h2>
+  <span class="kicker"><span data-l="en">How it works</span><span data-l="zh">怎么玩</span></span>
+  <h2><span data-l="en">100 beads, 12 lights, one building a month</span><span data-l="zh">100 颗豆,12 颗灯,每月一栋楼</span></h2>
   <div class="cards">
-    <div class="card"><h3><span data-l="en">Border · your type</span><span data-l="zh">外圈 · 你的类型</span></h3><p><span data-l="en">Read clockwise from the top: one side per letter. E, S, T or J is a solid line; I, N, F or P is a dashed line. The colour is your group: NT purple, NF green, SJ teal, SP yellow.</span><span data-l="zh">从上边顺时针读,每边一个字母。E、S、T、J 是实线,I、N、F、P 是虚线。颜色是你的组:NT 紫、NF 绿、SJ 青、SP 黄。</span></p></div>
-    <div class="card"><h3><span data-l="en">Middle · the month</span><span data-l="zh">中间 · 月份</span></h3><p><span data-l="en">The same 12 month shapes as before: circles for Jan–Mar, triangles for Apr–Jun, squares for Jul–Sep, diamonds for Oct–Dec, told apart by 0–2 tail beads.</span><span data-l="zh">还是原来的 12 个月份图案:1–3 月圆形、4–6 月三角形、7–9 月方形、10–12 月菱形,同族用 0–2 颗尾巴豆区分。</span></p></div>
-    <div class="card"><h3><span data-l="en">Lights · the mood</span><span data-l="zh">灯 · 心情</span></h3>
-      <table><tbody id="moodTable"></tbody></table>
-      <p style="margin-top:8px"><span data-l="en">Strength 1–3 is how many of the three lights come on. Each light shines through a border bead, so you see the light and the bead mixed.</span><span data-l="zh">强度 1–3 就是三颗灯里亮几颗。灯从外圈的豆后面照出来,你看到的是灯和豆混出的颜色。</span></p></div>
+    <div class="card"><h3><span data-l="en">Starting board</span><span data-l="zh">起始的板</span></h3><p><span data-l="en">Each month starts as its own shape: circle for Jan–Mar, triangle for Apr–Jun, rounded square for Jul–Sep, diamond for Oct–Dec. The outline spells your four letters clockwise from the top (E, S, T, J solid; I, N, F, P dashed) in your group colour; 1–3 black pairs in the middle tell the months in a family apart.</span><span data-l="zh">每个月有自己的外形:1–3 月圆形、4–6 月三角形、7–9 月圆角方形、10–12 月菱形。外轮廓从上边顺时针拼出你的四个字母(E、S、T、J 实线;I、N、F、P 虚线),用你的组色;中间 1–3 对黑豆区分同一族里的月份。</span></p></div>
+    <div class="card"><h3><span data-l="en">Make it yours</span><span data-l="zh">改成你的</span></h3><p><span data-l="en">Paint with the same 12 bead colours as the pixel level, erase to leave holes, and move the lights anywhere there's a bead. Each month keeps its own design; Reset brings back the starting board.</span><span data-l="zh">用和像素画关同一套 12 色豆来画,擦掉就留空位,灯可以挪到任何有豆的位置。每个月的设计分开保存,「恢复本月」回到起始的板。</span></p></div>
+    <div class="card"><h3><span data-l="en">Lights · the mood</span><span data-l="zh">灯 · 心情</span></h3><table><tbody id="moodTable"></tbody></table></div>
+    <div class="card"><h3><span data-l="en">The building</span><span data-l="zh">楼</span></h3><p><span data-l="en">Strength 1–3 is how many of the mood's three lights come on. The light shines through its bead, so on the board you see the two mixed; in the building that day's layer uses the mood's real bead colour.</span><span data-l="zh">强度 1–3 就是这种心情的三颗灯亮几颗。灯照穿它前面的豆,板上看到的是两者混出的颜色;楼里那一天的层用这种心情的真实豆色。</span></p></div>
   </div>
-  <p class="note"><span data-l="en">Your entries stay in this browser only.</span><span data-l="zh">记录只保存在当前浏览器里。</span></p>
+  <p class="note"><span data-l="en">Your designs and entries stay in this browser only.</span><span data-l="zh">你的设计和记录只保存在当前浏览器里。</span></p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <span>© 2027 OriginFab · MatterBench · City of Me</span>
-  <span><span data-l="en">Concept · 10 × 10 beads · 12 lights</span><span data-l="zh">概念体验 · 10 × 10 拼豆 · 12 颗灯</span></span>
+  <span><span data-l="en">Concept · 10 × 10 beads · 12 lights · 5 mm a layer</span><span data-l="zh">概念体验 · 10 × 10 拼豆 · 12 颗灯 · 每层 5 mm</span></span>
 </div></footer>
 
 <script src="assets/showcase/lamp-core.js"></script>
 <script>
 'use strict';
-const CORE=window.MBLampCore,YEAR=2027,KEY='originfab.citymoods.2027.v1',S=10;
+const CORE=window.MBLampCore,YEAR=2027,KEY='originfab.citymoods.2027.v1',S=10,N=S*S,MM=5;
 const L=(en,zh)=>document.documentElement.dataset.lang==='zh'?zh:en;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const dateKey=(m,d)=>`${YEAR}-${pad(m+1)}-${pad(d)}`,daysIn=m=>new Date(YEAR,m+1,0).getDate();
 
-// Bead colours from the site's 12-colour set.
+// The site's 12 bead colours (same set as the pixel level).
+const PALETTE=[['#16181D','Black','黑'],['#FFFFFF','White','白'],['#F6E7DA','Cream','米'],['#E5484D','Red','红'],['#F28B2E','Orange','橙'],['#F5D547','Yellow','黄'],['#C6F04A','Lime','草绿'],['#3DB86B','Green','绿'],['#1F8FA6','Teal','青'],['#3E63DD','Blue','蓝'],['#8E4EC6','Purple','紫'],['#F2A7C3','Pink','粉']];
+const PAL=new Set(PALETTE.map(p=>p[0]));
+const beadName=h=>{const p=PALETTE.find(p=>p[0]===h);return p?L(p[1],p[2]):h;};
 const INK='#16181D',WHITE='#FFFFFF',CREAM='#F6E7DA';
 const GROUPS=[
-  {id:'NT',name:['Analysts','分析者'],bead:'#8E4EC6',col:['purple','紫'],types:['INTJ','INTP','ENTJ','ENTP']},
-  {id:'NF',name:['Diplomats','外交者'],bead:'#3DB86B',col:['green','绿'],types:['INFJ','INFP','ENFJ','ENFP']},
-  {id:'SJ',name:['Guardians','守护者'],bead:'#1F8FA6',col:['teal','青'],types:['ISTJ','ISFJ','ESTJ','ESFJ']},
-  {id:'SP',name:['Explorers','探险者'],bead:'#F5D547',col:['yellow','黄'],types:['ISTP','ISFP','ESTP','ESFP']}];
+  {id:'NT',name:['Analysts','分析者'],bead:'#8E4EC6',types:['INTJ','INTP','ENTJ','ENTP']},
+  {id:'NF',name:['Diplomats','外交者'],bead:'#3DB86B',types:['INFJ','INFP','ENFJ','ENFP']},
+  {id:'SJ',name:['Guardians','守护者'],bead:'#1F8FA6',types:['ISTJ','ISFJ','ESTJ','ESFJ']},
+  {id:'SP',name:['Explorers','探险者'],bead:'#F5D547',types:['ISTP','ISFP','ESTP','ESFP']}];
 const groupOf=t=>GROUPS.find(g=>g.types.includes(t));
 const ALLTYPES=GROUPS.flatMap(g=>g.types);
-// Each mood owns one side's three lights: a light colour and a rhythm (breathe = 0.06 × speed cycles a second; twinkle = 0.8 × speed flickers a second).
+// Each mood: light colour + rhythm for the lamp (breathe = 0.06 × speed cycles/s; twinkle = 0.8 × speed flickers/s), and a real bead colour for the building.
 const MOODS=[
-  {id:'happy',name:['Happy','开心'],light:'#FFB45C',fx:'breathe',speed:5,side:0},
-  {id:'calm',name:['Calm','平静'],light:'#4BE38A',fx:'breathe',speed:2,side:1},
-  {id:'low',name:['Low','低落'],light:'#6C8CFF',fx:'breathe',speed:1,side:2},
-  {id:'anxious',name:['Anxious','焦虑'],light:'#FF5A5F',fx:'twinkle',speed:6,side:3}];
+  {id:'happy',name:['Happy','开心'],light:'#FFB45C',bead:'#F28B2E',fx:'breathe',speed:5,side:0},
+  {id:'calm',name:['Calm','平静'],light:'#4BE38A',bead:'#3DB86B',fx:'breathe',speed:2,side:1},
+  {id:'low',name:['Low','低落'],light:'#6C8CFF',bead:'#3E63DD',fx:'breathe',speed:1,side:2},
+  {id:'anxious',name:['Anxious','焦虑'],light:'#FF5A5F',bead:'#E5484D',fx:'twinkle',speed:6,side:3}];
 const moodOf=id=>MOODS.find(m=>m.id===id);
 const rhythm=m=>m.fx==='twinkle'?L(`flickers ~${(m.speed*0.8).toFixed(1)}×/s`,`闪烁约 ${(m.speed*0.8).toFixed(1)} 次/秒`):L(`breathes ${Math.round(m.speed*3.6)}×/min`,`呼吸 ${Math.round(m.speed*3.6)} 次/分`);
-const SIDE=[['top','上'],['right','右'],['bottom','下'],['left','左']];
 const MON_EN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],MON_ZH=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
 
-// Month shapes: the same 12 glyphs as before (5 wide; family by quarter, 0–2 tail beads).
-const BASES=[['.###.','#####','##o##','#####','.###.'],['..#..','..#..','.#o#.','.###.','#####'],['#####','#####','##o##','#####','#####'],['..#..','.###.','##o##','.###.','..#..']];
-const glyphRows=m=>[...BASES[Math.floor(m/3)],m%3>=1?'..#..':'.....',m%3>=2?'..#..':'.....'];
-
-// Ring cells, clockwise, 8 per side (corners kept apart).
-function sideCells(s){return Array.from({length:8},(_,i)=>{const k=i+1;return [[k,0],[9,k],[9-k,9],[0,9-k]][s];});}
-// Lights: three per side at side positions 3, 5, 7, lit centre-first.
-const LED_ORDER=[4,2,6];
-function ledCells(s){const c=sideCells(s);return LED_ORDER.map(i=>c[i]);}
-
-function boardColors(type,m){
-  const g=groupOf(type),col=Array.from({length:S},()=>Array(S).fill(WHITE));
-  for(const [x,y] of [[0,0],[9,0],[9,9],[0,9]])col[y][x]=g.bead;
-  for(let s=0;s<4;s++){const solid='ESTJ'.includes(type[s]);sideCells(s).forEach(([x,y],i)=>{col[y][x]=solid||i%2===0?g.bead:CREAM;});}
-  glyphRows(m).forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')col[y+1][x+3]=c==='o'?g.bead:INK;}));
-  return col;
+const idx=(x,y)=>y*S+x;
+// Outline follows the month family: circle (Jan–Mar), triangle (Apr–Jun), rounded square (Jul–Sep), diamond (Oct–Dec).
+const SHAPES=[(dx,dy)=>dx*dx+dy*dy<=25,(dx,dy,y)=>Math.abs(dx)<=(y+1)*.5,(dx,dy)=>Math.abs(dx)+Math.abs(dy)<=7,(dx,dy)=>Math.abs(dx)+Math.abs(dy)<=5];
+function shapeMask(m){const f=SHAPES[Math.floor(m/3)];return Array.from({length:N},(_,i)=>{const x=i%S,y=Math.floor(i/S);return f(x-4.5,y-4.5,y);});}
+// Outline beads, clockwise from 12 o'clock, split into four quarters (one per letter).
+function ring(m){const mask=shapeMask(m),out=[];for(let i=0;i<N;i++){if(!mask[i])continue;const x=i%S,y=Math.floor(i/S);const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const X=x+a,Y=y+b;return X<0||Y<0||X>=S||Y>=S||!mask[idx(X,Y)];});if(edge){let ang=Math.atan2(x-4.5,4.5-y);if(ang<0)ang+=2*Math.PI;out.push({i,ang});}}
+  out.sort((a,b)=>a.ang-b.ang);const q=[[],[],[],[]];for(const c of out){const k=Math.floor(((c.ang+Math.PI/4)%(2*Math.PI))/(Math.PI/2));q[k].push(c);}
+  q.forEach((list,k)=>{const c0=k*Math.PI/2;list.sort((a,b)=>{const d=v=>{let t=v.ang-c0;if(t>Math.PI)t-=2*Math.PI;return t;};return d(a)-d(b);});});return {mask,q};}
+function defaultPattern(type,m){
+  const g=groupOf(type),{mask,q}=ring(m),p=mask.map(v=>v?WHITE:null);
+  q.forEach((list,s)=>{const solid='ESTJ'.includes(type[s]);list.forEach((c,k)=>{p[c.i]=solid||k%2===0?g.bead:CREAM;});});
+  // Middle: a 2 × 2 heart in the group colour, and 1–3 black pairs for the month within its family.
+  for(const [x,y] of [[4,4],[5,4],[4,5],[5,5]])if(p[idx(x,y)])p[idx(x,y)]=g.bead;
+  for(let r=0;r<=m%3;r++)for(const x of [4,5]){const y=6+r;if(mask[idx(x,y)]&&p[idx(x,y)]===WHITE)p[idx(x,y)]=INK;}
+  return p;
 }
-function boardSvg(type,m){const c=boardColors(type,m);let r='';for(let y=0;y<S;y++)for(let x=0;x<S;x++)r+=`<circle cx="${x+.5}" cy="${y+.5}" r=".44" fill="${c[y][x]}"/>`;return `<svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" fill="#4A4E57"/>${r}</svg>`;}
+// Default lights: the three group-colour outline beads nearest the middle of each quarter (top happy, right calm, bottom low, left anxious).
+function defaultLeds(type,m){const {q}=ring(m),p=defaultPattern(type,m),g=groupOf(type).bead;return Object.fromEntries(MOODS.map(md=>{const c0=md.side*Math.PI/2,off=v=>{let t=Math.abs(v.ang-c0);return Math.min(t,2*Math.PI-t);};
+  const list=[...q[md.side]].sort((a,b)=>off(a)-off(b)),pick=list.filter(c=>p[c.i]===g).concat(list.filter(c=>p[c.i]!==g));return [md.id,pick.slice(0,3).map(c=>c.i)];}));}
 
-let st={type:'INFJ',entries:{}},sel=dateKey(0,1);
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||typeof s!=='object')return;if(ALLTYPES.includes(s.type))st.type=s.type;if(s.entries&&typeof s.entries==='object')for(const [k,v] of Object.entries(s.entries)){const [mo,d]=[Number(k.slice(5,7)),Number(k.slice(8))];if(!/^2027-\d\d-\d\d$/.test(k)||mo<1||mo>12||d<1||d>daysIn(mo-1))continue;if(v&&moodOf(v.mood)&&[1,2,3].includes(v.level))st.entries[k]={mood:v.mood,level:v.level};}}catch(e){}}
-let ok=true;function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,year:YEAR,...st}));ok=true;}catch(e){ok=false;}}
+let st={type:'INFJ',months:{},entries:{}},sel=dateKey(0,1),demo=false;
+function cleanMonth(v){if(!v||!Array.isArray(v.pattern)||v.pattern.length!==N)return null;const pattern=v.pattern.map(c=>PAL.has(c)?c:null),leds={},used=new Set();for(const md of MOODS){leds[md.id]=[];for(const i of (Array.isArray(v.leds?.[md.id])?v.leds[md.id]:[]).slice(0,3)){if(Number.isInteger(i)&&i>=0&&i<N&&pattern[i]&&!used.has(i)){used.add(i);leds[md.id].push(i);}}}return {pattern,leds};}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||typeof s!=='object')return;if(ALLTYPES.includes(s.type))st.type=s.type;
+  if(s.months&&typeof s.months==='object')for(let m=0;m<12;m++){const c=cleanMonth(s.months[m]);if(c)st.months[m]=c;}
+  if(s.entries&&typeof s.entries==='object')for(const [k,v] of Object.entries(s.entries)){if(!/^2027-\d\d-\d\d$/.test(k))continue;const mo=Number(k.slice(5,7)),d=Number(k.slice(8));if(mo<1||mo>12||d<1||d>daysIn(mo-1))continue;if(v&&moodOf(v.mood)&&[1,2,3].includes(v.level))st.entries[k]={mood:v.mood,level:v.level};}}catch(e){}}
+let ok=true;function save(){try{localStorage.setItem(KEY,JSON.stringify({version:2,year:YEAR,...st}));ok=true;}catch(e){ok=false;}}
 load();
 const selM=()=>Number(sel.slice(5,7))-1,selD=()=>Number(sel.slice(8));
-const cur=()=>st.entries[sel]||null;
+function monthOf(m){return st.months[m]||{pattern:defaultPattern(st.type,m),leds:defaultLeds(st.type,m)};}
+function ensureCustom(m){if(!st.months[m])st.months[m]=JSON.parse(JSON.stringify(monthOf(m)));return st.months[m];}
+function entryOf(k){if(demo){const n=Number(k.slice(5,7))*41+Number(k.slice(8));return {mood:MOODS[(n*7+Math.floor(n/5))%4].id,level:1+(n*5)%3};}return st.entries[k]||null;}
+const cur=()=>entryOf(sel);
 
-// Big board: 100 beads as DOM so the 12 light beads can animate.
-$('board').innerHTML=Array.from({length:S*S},(_,i)=>`<span class="px" id="p${i}"></span>`).join('');
-const px=Array.from({length:S*S},(_,i)=>$('p'+i));
+// ---- Board: 100 beads as DOM so the lit ones can animate ----
+$('board').innerHTML=Array.from({length:N},(_,i)=>`<span class="px" data-i="${i}"></span>`).join('');
+const px=[...$('board').children];
 const css=c=>`rgb(${c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255)).join(',')})`;
 const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('').toUpperCase();
-let colors=null,lit=[];
+let tool='view',color='#8E4EC6',lightMood='happy',lit=[];
+function ledOwner(md,i){for(const k of MOODS)if(md.leds[k.id].includes(i))return k;return null;}
 function paintBoard(){
-  colors=boardColors(st.type,selM());const e=cur();
-  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const p=px[y*S+x];p.style.background=colors[y][x];p.style.boxShadow='none';p.classList.remove('led');}
-  // Unlit light positions get a faint ring so all 12 lights are visible.
-  for(let s=0;s<4;s++)ledCells(s).forEach(([x,y])=>{px[y*S+x].style.boxShadow='0 0 0 2px rgba(255,255,255,.18)';});
-  lit=[];if(e){const m=moodOf(e.mood);ledCells(m.side).slice(0,e.level).forEach(([x,y])=>{lit.push({i:y*S+x,bead:colors[y][x],lx:Math.min(7,x),ly:7-Math.min(7,y)});px[y*S+x].classList.add('led');});}
+  const md=monthOf(selM()),e=cur(),editing=tool!=='view';
+  for(let i=0;i<N;i++){const p=px[i],c=md.pattern[i],o=ledOwner(md,i);p.classList.toggle('empty',!c);p.classList.remove('led');p.style.background=c||'';
+    p.style.boxShadow=o?(editing?`0 0 0 2px ${o.light}`:'0 0 0 2px rgba(255,255,255,.2)'):'none';}
+  lit=[];if(e&&!editing){const m=moodOf(e.mood);md.leds[m.id].slice(0,e.level).forEach(i=>{const x=i%S,y=Math.floor(i/S);lit.push({i,bead:md.pattern[i],lx:Math.min(7,x),ly:7-Math.min(7,y)});px[i].classList.add('led');});}
+  $('board').classList.toggle('editing',editing);
 }
 const t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
 function frame(){
@@ -232,40 +292,138 @@ function frame(){
   raf=still.matches?0:requestAnimationFrame(frame);
 }
 function renderBoard(){cancelAnimationFrame(raf);paintBoard();frame();
-  const e=cur(),g=groupOf(st.type),m=selM();
-  $('bcap').innerHTML=`<span><b>${st.type}</b> · ${g.id} ${L(...g.name)}</span><span>${L(MON_EN[m]+' '+selD(),`${m+1} 月 ${selD()} 日`)} · ${e?`${L(...moodOf(e.mood).name)} · ${e.level}/3`:L('no mood yet','还没记心情')}</span>`;
-  if(e){const md=moodOf(e.mood),[bx,by]=ledCells(md.side)[0],bead=colors[by][bx],mix=hex(CORE.transmit(bead,CORE.hexToRgb(md.light).map(v=>v/255)));
-    $('mix').innerHTML=`<span class="sw"><i style="background:${bead}"></i>${L(g.col[0]+' bead',g.col[1]+'豆')}</span>×<span class="sw"><i style="background:${md.light}"></i>${L(md.name[0]+' light',md.name[1]+'的灯')}</span>=<span class="sw"><i style="background:${mix}"></i>${mix}</span>`;}
+  const e=cur(),m=selM(),md=monthOf(m),g=groupOf(st.type);
+  $('bcap').innerHTML=`<span><b>${st.type}</b> · ${g.id} ${L(...g.name)}${st.months[m]?L(' · your design',' · 自己设计'):''}</span><span>${L(MON_EN[m]+' '+selD(),`${m+1} 月 ${selD()} 日`)} · ${e?`${L(...moodOf(e.mood).name)} · ${e.level}/3`:L('no mood yet','还没记心情')}</span>`;
+  const md2=e&&moodOf(e.mood),li=md2&&md.leds[md2.id][0];
+  if(e&&li!=null){const bead=md.pattern[li],mix=hex(CORE.transmit(bead,CORE.hexToRgb(md2.light).map(v=>v/255)));
+    $('mix').innerHTML=`<span class="sw"><i style="background:${bead}"></i>${L(beadName(bead)+' bead',beadName(bead)+'豆')}</span>×<span class="sw"><i style="background:${md2.light}"></i>${L(md2.name[0]+' light',md2.name[1]+'的灯')}</span>=<span class="sw"><i style="background:${mix}"></i>${mix}</span>`;}
+  else if(e)$('mix').textContent=L(`This month has no ${md2.name[0].toLowerCase()} lights. Place some with “Place lights”.`,`这个月没有放「${md2.name[1]}」的灯,用「放灯」放几颗。`);
   else $('mix').textContent=L('Pick a mood to light the board.','选一种心情,把板点亮。');
-  $('board').setAttribute('aria-label',L(`Bead board for ${st.type}, ${MON_EN[m]}`,`${st.type} 的 ${m+1} 月拼豆板`));
+  $('board').setAttribute('aria-label',L(`Bead board for ${MON_EN[m]}`,`${m+1} 月拼豆板`));
 }
+
+// ---- Editor ----
+let undoStack=[],redoStack=[],stroke=null,drag=false;
+const snap=m=>st.months[m]?JSON.stringify(st.months[m]):null;
+function restore(m,s){if(s===null)delete st.months[m];else st.months[m]=JSON.parse(s);}
+function beginEdit(){stroke={m:selM(),before:snap(selM())};}
+function endEdit(){if(!stroke)return;const after=snap(stroke.m);if(after!==stroke.before){undoStack.push({...stroke,after});if(undoStack.length>80)undoStack.shift();redoStack=[];save();renderAll();}stroke=null;}
+function hint(en,zh){$('edHint').textContent=L(en,zh);}
+function applyCell(i){
+  const m=selM();
+  if(tool==='paint'){const md=monthOf(m);if(md.pattern[i]===color)return;ensureCustom(m).pattern[i]=color;}
+  else if(tool==='erase'){const md=monthOf(m);if(!md.pattern[i])return;const c=ensureCustom(m);c.pattern[i]=null;for(const k of MOODS)c.leds[k.id]=c.leds[k.id].filter(j=>j!==i);}
+  else if(tool==='light'){const md=monthOf(m);if(!md.pattern[i]){hint('Lights go behind a bead. Paint a bead here first.','灯要放在豆后面,先在这里画一颗豆。');return;}
+    const c=ensureCustom(m),list=c.leds[lightMood];if(list.includes(i)){c.leds[lightMood]=list.filter(j=>j!==i);}
+    else{for(const k of MOODS)c.leds[k.id]=c.leds[k.id].filter(j=>j!==i);c.leds[lightMood].push(i);if(c.leds[lightMood].length>3){c.leds[lightMood].shift();hint('Each mood has three lights; the oldest one moved.','每种心情 3 颗灯,最早放的那颗挪过来了。');}}}
+  paintBoard();renderEditor();scheduleBuild();
+}
+$('board').addEventListener('pointerdown',e=>{const p=e.target.closest('.px');if(!p||tool==='view'||demo)return;e.preventDefault();beginEdit();applyCell(Number(p.dataset.i));if(tool==='light'){endEdit();return;}drag=true;$('board').setPointerCapture(e.pointerId);});
+$('board').addEventListener('pointermove',e=>{if(!drag)return;const p=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.px');if(p)applyCell(Number(p.dataset.i));});
+const stop=()=>{if(drag){drag=false;endEdit();}};
+$('board').addEventListener('pointerup',stop);$('board').addEventListener('pointercancel',stop);
+function undo(){const a=undoStack.pop();if(!a)return;restore(a.m,a.before);redoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
+function redo(){const a=redoStack.pop();if(!a)return;restore(a.m,a.after);undoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
+$('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z'||/input|textarea/i.test(e.target.tagName))return;e.preventDefault();e.shiftKey?redo():undo();});
+$('reset').addEventListener('click',()=>{const m=selM();if(!st.months[m])return;beginEdit();delete st.months[m];endEdit();});
+function renderEditor(){
+  document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));
+  $('palette').hidden=tool!=='paint';$('lights').hidden=tool!=='light';
+  $('palette').innerHTML=PALETTE.map(([h,en,zh])=>`<button class="sw-btn" data-color="${h}" aria-pressed="${h===color}" title="${L(en,zh)}" aria-label="${L(en,zh)}" style="background:${h}"></button>`).join('');
+  const md=monthOf(selM());
+  $('lights').innerHTML=MOODS.map(m=>`<button class="opt" data-lightmood="${m.id}" aria-pressed="${m.id===lightMood}"><i class="dot" style="background:${m.light}"></i><span>${L(...m.name)}<small>${md.leds[m.id].length}/3</small></span></button>`).join('');
+  $('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;$('reset').disabled=!st.months[selM()];
+  for(const b of document.querySelectorAll('[data-tool]'))b.disabled=demo&&b.dataset.tool!=='view';
+}
+function toolHint(){
+  if(demo)return hint('Sample moods are showing. Turn them off to edit.','正在看示例心情,关掉后才能编辑。');
+  ({view:()=>hint('Shows the selected day lit up.','显示选中那天亮灯的样子。'),
+    paint:()=>hint(`Click or drag to place ${beadName(color).toLowerCase()} beads. This only changes ${MON_EN[selM()]}.`,`点或拖动放${beadName(color)}豆,只改 ${selM()+1} 月。`),
+    erase:()=>hint('Click or drag to remove beads and leave holes.','点或拖动去掉豆,留出空位。'),
+    light:()=>hint('Pick a mood, then click a bead to put one of its lights behind it. Click again to remove.','选一种心情,再点一颗豆把它的灯放到后面;再点一次拿掉。')})[tool]();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tool]');if(t){tool=t.dataset.tool;renderEditor();toolHint();renderBoard();return;}
+  const c=e.target.closest('[data-color]');if(c){color=c.dataset.color;renderEditor();toolHint();return;}
+  const lm=e.target.closest('[data-lightmood]');if(lm){lightMood=lm.dataset.lightmood;renderEditor();return;}
+});
+
+// ---- Building (isometric canvas) ----
+const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
+const pale=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.28+233*.72).toString(16).padStart(2,'0')).join('');
+// Layers for a month: one per day up to the last logged (or selected) day.
+function monthLayers(m,toSel){
+  const md=monthOf(m);let H=0;for(let d=1;d<=daysIn(m);d++)if(entryOf(dateKey(m,d)))H=d;const Hlog=H;if(toSel&&m===selM())H=Math.max(H,selD());
+  const layers=[];let logged=0,beads=0;const solid=md.pattern.filter(Boolean).length;
+  for(let d=1;d<=H;d++){const e=entryOf(dateKey(m,d)),over={};if(e){logged++;const mo=moodOf(e.mood);md.leds[mo.id].slice(0,e.level).forEach(i=>over[i]=mo.bead);}layers.push({e,over});if(d<=Hlog)beads+=solid;}
+  return {md,layers,logged,beads,H:Hlog};
+}
+function drawStack(ctx,ml,ox,oy,a,b,c,hi){
+  const P=(x,y,z)=>[ox+(x-y)*a,oy+(x+y)*b-z*c];
+  const poly=(pts,fill)=>{ctx.beginPath();pts.forEach((p,k)=>{const q=P(...p);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
+  const pat=ml.md.pattern,H=ml.layers.length;
+  poly([[-.3,-.3,0],[S+.3,-.3,0],[S+.3,S+.3,0],[-.3,S+.3,0]],hi?'#C9D9DC':'#DCDCD6');
+  const order=[...Array(N).keys()].filter(i=>pat[i]).sort((p,q)=>(p%S+Math.floor(p/S))-(q%S+Math.floor(q/S))||p-q);
+  if(!H){for(const i of order){const x=i%S,y=Math.floor(i/S);poly([[x+.08,y+.08,0],[x+.92,y+.08,0],[x+.92,y+.92,0],[x+.08,y+.92,0]],pale(pat[i]));}return;}
+  for(const i of order){const x=i%S,y=Math.floor(i/S),openR=x===S-1||!pat[i+1],openF=y===S-1||!pat[i+S];
+    for(let k=0;k<H;k++){const L_=ml.layers[k],col0=L_.over[i]||pat[i],col=L_.e?col0:pale(col0);
+      if(openR)poly([[x+1,y,k],[x+1,y+1,k],[x+1,y+1,k+1],[x+1,y,k+1]],shade(col,.74));
+      if(openF)poly([[x,y+1,k],[x+1,y+1,k],[x+1,y+1,k+1],[x,y+1,k+1]],shade(col,.88));}
+    const top=ml.layers[H-1],tc=top.over[i]||pat[i];poly([[x,y,H],[x+1,y,H],[x+1,y+1,H],[x,y+1,H]],top.e?tc:pale(tc));}
+}
+function fitCanvas(cv,w,h){const r=Math.min(2,window.devicePixelRatio||1);if(cv.width!==w*r){cv.width=w*r;cv.height=h*r;}const ctx=cv.getContext('2d');ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);return ctx;}
+function renderMonthBuilding(){
+  const m=selM(),ml=monthLayers(m,true),ctx=fitCanvas($('monthCv'),300,440);
+  drawStack(ctx,ml,150,440-18-2*S*6.25,12.5,6.25,8.4,false);
+  $('bTitle').textContent=L(`${MON_EN[m]} building`,`${m+1} 月的楼`);
+  $('bStat').textContent=L(`${ml.logged} logged · ${ml.H*MM} mm · ${ml.beads.toLocaleString()} beads`,`已记 ${ml.logged} 天 · ${ml.H*MM} mm · ${ml.beads.toLocaleString()} 颗豆`);
+}
+function renderCity(){
+  const ctx=fitCanvas($('cityCv'),760,440);let logged=0,beads=0,tallest=0;
+  const spots=Array.from({length:12},(_,m)=>({m,gx:(m%4)*13,gy:Math.floor(m/4)*13})).sort((p,q)=>p.gx+p.gy-q.gx-q.gy);
+  const a=6.4,b=3.2,c=2.9;
+  for(const s of spots){const ml=monthLayers(s.m,false);logged+=ml.logged;beads+=ml.beads;tallest=Math.max(tallest,ml.H*MM);
+    drawStack(ctx,ml,380+(s.gx-s.gy)*a-30,150+(s.gx+s.gy)*b-60,a,b,c,s.m===selM());
+  }
+  ctx.font='600 10px Consolas,monospace';ctx.textAlign='center';
+  for(const s of spots){const ox=380+(s.gx-s.gy)*a-30,oy=150+(s.gx+s.gy)*b-60;ctx.fillStyle=s.m===selM()?'#1F8FA6':'#6B7079';ctx.fillText(pad(s.m+1),ox,oy+2*S*b+13);}
+  $('cityStat').textContent=L(`${logged}/365 days · tallest ${tallest} mm · ${beads.toLocaleString()} beads in all${demo?' · sample moods':''}. Click a building's month in the calendar below to open it.`,`${logged}/365 天 · 最高 ${tallest} mm · 共 ${beads.toLocaleString()} 颗豆${demo?' · 示例心情':''}。在下面的日历里点一天,就能打开那个月的楼。`);
+}
+let buildRaf=0;function scheduleBuild(){if(buildRaf)return;buildRaf=requestAnimationFrame(()=>{buildRaf=0;renderMonthBuilding();});}
+
+// ---- Controls, calendar ----
+function monthSvg(m){const p=monthOf(m).pattern;let r='';for(let i=0;i<N;i++)if(p[i])r+=`<circle cx="${i%S+.5}" cy="${Math.floor(i/S)+.5}" r=".44" fill="${p[i]}"/>`;return `<svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" fill="#4A4E57"/>${r}</svg>`;}
 function renderControls(){
   const e=cur();
   $('types').innerHTML=GROUPS.map(g=>g.types.map(t=>`<button class="ty" data-type="${t}" aria-pressed="${t===st.type}"><i style="background:${g.bead}"></i>${t}</button>`).join('')).join('');
-  $('moods').innerHTML=MOODS.map(m=>`<button class="opt" data-mood="${m.id}" aria-pressed="${e?.mood===m.id}"><i class="dot" style="background:${m.light};box-shadow:0 0 10px ${m.light}88"></i><span>${L(...m.name)}<small>${rhythm(m)}</small></span></button>`).join('');
+  $('moods').innerHTML=MOODS.map(m=>`<button class="opt" data-mood="${m.id}" aria-pressed="${e?.mood===m.id}" ${demo?'disabled':''}><i class="dot" style="background:${m.light};box-shadow:0 0 10px ${m.light}88"></i><span>${L(...m.name)}<small>${rhythm(m)}</small></span></button>`).join('');
   const lc=e?moodOf(e.mood).light:'#9CA1AA';
-  $('levels').innerHTML=[1,2,3].map(n=>`<button class="opt lv" data-level="${n}" aria-pressed="${e?.level===n}" ${e?'':'disabled'}><span class="pips">${[1,2,3].map(k=>`<span style="${k<=n?`background:${lc}`:''}"></span>`).join('')}</span>${n}</button>`).join('');
+  $('levels').innerHTML=[1,2,3].map(n=>`<button class="opt lv" data-level="${n}" aria-pressed="${e?.level===n}" ${e&&!demo?'':'disabled'}><span class="pips">${[1,2,3].map(k=>`<span style="${k<=n?`background:${lc}`:''}"></span>`).join('')}</span>${n}</button>`).join('');
   $('dateLabel').textContent=L(`${MON_EN[selM()]} ${selD()}, ${YEAR}`,`${YEAR} 年 ${selM()+1} 月 ${selD()} 日`);
-  $('clear').disabled=!e;$('saved').textContent=ok?(e?L('Saved in this browser','已保存在当前浏览器'):''):L('Browser storage is unavailable','浏览器存储不可用');
-  $('moodTable').innerHTML=MOODS.map(m=>`<tr><td><i class="dot" style="display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:6px;background:${m.light}"></i>${L(...m.name)}</td><td>${L(SIDE[m.side][0]+' side',SIDE[m.side][1]+'边')} · ${rhythm(m)}</td></tr>`).join('');
+  $('clear').disabled=!e||demo;$('saved').textContent=demo?L('Sample moods · not saved','示例心情 · 不保存'):ok?(st.entries[sel]?L('Saved in this browser','已保存在当前浏览器'):''):L('Browser storage is unavailable','浏览器存储不可用');
+  $('moodTable').innerHTML=MOODS.map(m=>`<tr><td><i class="dot" style="display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:6px;background:${m.light}"></i>${L(...m.name)}</td><td>${rhythm(m)} · ${L(beadName(m.bead).toLowerCase()+' bead',beadName(m.bead)+'豆')}</td></tr>`).join('');
+  $('demo').textContent=demo?L('Hide sample moods','关掉示例心情'):L('Show sample moods','看示例心情');$('demo').setAttribute('aria-pressed',demo);
 }
 function renderMonths(){let total=0;
   $('months').innerHTML=Array.from({length:12},(_,m)=>{let n=0;const start=(new Date(YEAR,m,1).getDay()+6)%7,ds=Array.from({length:start},()=>'<span class="day empty"></span>');
-    for(let d=1;d<=daysIn(m);d++){const k=dateKey(m,d),e=st.entries[k];if(e){n++;total++;}const c=e?moodOf(e.mood).light:'';const lab=`${k}${e?' · '+L(...moodOf(e.mood).name)+' '+e.level+'/3':''}`;
+    for(let d=1;d<=daysIn(m);d++){const k=dateKey(m,d),e=entryOf(k);if(e){n++;total++;}const c=e?moodOf(e.mood).light:'';const lab=`${k}${e?' · '+L(...moodOf(e.mood).name)+' '+e.level+'/3':''}`;
       ds.push(`<button class="day ${k===sel?'sel':''} ${e?'rec':''}" data-date="${k}" aria-pressed="${k===sel}" aria-label="${lab}" title="${lab}"><span class="n">${d}</span><span class="d3">${[1,2,3].map(j=>`<i style="${e&&j<=e.level?`background:${c}`:''}"></i>`).join('')}</span></button>`);}
-    return `<article class="month"><header class="mhead">${boardSvg(st.type,m)}<span class="mnum">${pad(m+1)}</span><span class="mname">${MON_EN[m]}<br>${L(['Circle','Triangle','Square','Diamond'][Math.floor(m/3)],MON_ZH[m]+'月')}</span><span class="mcount">${n}/${daysIn(m)}</span></header><div class="week">${(L('MTWTFSS','一二三四五六日')).split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${ds.join('')}</div></article>`;}).join('');
+    return `<article class="month"><header class="mhead">${monthSvg(m)}<span class="mnum">${pad(m+1)}</span><span class="mname">${MON_EN[m]}<br>${L(['Circle','Triangle','Square','Diamond'][Math.floor(m/3)],MON_ZH[m]+'月')}</span><span class="mcount">${n}/${daysIn(m)}</span></header><div class="week">${(L('MTWTFSS','一二三四五六日')).split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${ds.join('')}</div></article>`;}).join('');
   $('calStatus').textContent=L(`${total}/365 days logged`,`已记录 ${total}/365 天`);
 }
-function render(){renderControls();renderBoard();renderMonths();}
+function renderAll(){renderControls();renderEditor();toolHint();renderBoard();renderMonthBuilding();renderCity();renderMonths();}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-type],[data-mood],[data-level],[data-date],#clear');if(!b)return;
-  if(b.dataset.type){st.type=b.dataset.type;save();render();return;}
-  if(b.dataset.date){sel=b.dataset.date;render();const r=$('board').getBoundingClientRect();if(r.bottom<60||r.top>innerHeight)$('board').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'});return;}
-  if(b.id==='clear'){delete st.entries[sel];save();render();return;}
-  if(b.dataset.mood){st.entries[sel]={mood:b.dataset.mood,level:cur()?.level||2};save();render();return;}
-  if(b.dataset.level&&cur()){st.entries[sel]={...cur(),level:Number(b.dataset.level)};save();render();}
+  const b=e.target.closest('[data-type],[data-mood],[data-level],[data-date],#clear,#demo');if(!b)return;
+  if(b.id==='demo'){demo=!demo;if(demo)tool='view';renderAll();return;}
+  if(b.dataset.type){st.type=b.dataset.type;save();renderAll();return;}
+  if(b.dataset.date){sel=b.dataset.date;renderAll();const r=$('board').getBoundingClientRect();if(r.bottom<60||r.top>innerHeight)$('board').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'});return;}
+  if(demo)return;
+  if(b.id==='clear'){delete st.entries[sel];save();renderAll();return;}
+  if(b.dataset.mood){if(tool!=='view')tool='view';st.entries[sel]={mood:b.dataset.mood,level:cur()?.level||2};save();renderAll();return;}
+  if(b.dataset.level&&cur()){st.entries[sel]={...cur(),level:Number(b.dataset.level)};save();renderAll();}
 });
-window.addEventListener('mb:lang',render);
+window.addEventListener('mb:lang',renderAll);
 still.addEventListener?.('change',renderBoard);
-render();
+renderAll();
 </script></body></html>
