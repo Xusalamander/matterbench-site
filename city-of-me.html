@@ -42,6 +42,11 @@ h1 b{color:var(--lime);font-weight:850}
 .q i{font-style:normal;color:var(--ink);background:var(--lime);border-radius:6px;padding:2px 7px}
 .q em{font-style:normal;margin-left:auto;color:#EDEDE8;letter-spacing:0;text-transform:none;font-size:13px}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.types.big{gap:8px}.types.big .ty{padding:12px 6px;font-size:14px;border-radius:12px}.types.big .ty i{width:12px;height:12px}
+.step-note{font-size:13px;color:#9CA1AA;margin:12px 0}
+.typechip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;background:#1C1E24;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.typechip>span{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--mono)}.typechip small{font:500 12px var(--font);color:#9CA1AA}
+.typechip i{width:12px;height:12px;border-radius:50%}
 .ty{border:1px solid rgba(255,255,255,.1);background:#1C1E24;border-radius:9px;padding:6px 4px;font:700 12px var(--mono);display:flex;gap:6px;align-items:center;justify-content:center;color:#EDEDE8}
 .ty i{width:9px;height:9px;border-radius:50%;flex:none}
 .ty[aria-pressed=true]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);background:#23262D}
@@ -91,7 +96,13 @@ h1 b{color:var(--lime);font-weight:850}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
 .panel h3{margin:0;font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:4px 8px;align-items:center;flex-wrap:wrap}
 .bstat{display:block;font:600 12px var(--mono);color:var(--text-2);margin-top:4px}
-.panel canvas{display:block;width:100%;height:auto;margin-top:10px;background:var(--paper);border-radius:12px}
+.vwrap{position:relative;margin-top:10px}
+.panel canvas{display:block;width:100%;height:auto;background:var(--paper);border-radius:12px;touch-action:pan-y;cursor:grab}
+.panel canvas:active{cursor:grabbing}
+#monthCv{aspect-ratio:300/440}#cityCv{aspect-ratio:760/440}
+.vctl{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.vctl button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.9);font:700 14px var(--font)}
+.vctl button:hover{border-color:var(--ink)}
 .panel .tiny{font-size:12px;color:var(--text-2);margin:10px 0 0}
 .panel .tbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px var(--font)}
 .panel .tbtn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -145,19 +156,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <p class="lead"><span data-l="en">Design your own 10 × 10 bead board and place its twelve lights, three for each mood. Log one mood a day: the lights come on, and the day becomes one layer of the month's building.</span><span data-l="zh">自己设计 10 × 10 的拼豆板,放好 12 颗灯,每种心情 3 颗。每天记一种心情:灯会亮起来,这一天也会变成这个月那栋楼的一层。</span></p>
   </div>
   <div class="g-ctrl">
-    <div class="q"><i>1</i><span data-l="en">Four-letter type</span><span data-l="zh">四位人格类型</span></div>
-    <div class="types" id="types"></div>
+    <div id="stepType">
+      <div class="q"><i>1</i><span id="typeQ"><span data-l="en">First, pick your four-letter type</span><span data-l="zh">第一步:选你的四位人格类型</span></span></div>
+      <div class="types big" id="types"></div>
+      <p class="step-note"><span data-l="en">Point at a type to preview it on the board. A change applies from this month on, so you can be ENFP in March and INTJ in April. Your type sets the outline pattern and colour of every month's starting board.</span><span data-l="zh">指到一个类型就能在板上预览。换类型从这个月起生效,可以 3 月是 ENFP、4 月是 INTJ。类型决定每个月起始板的外轮廓图案和颜色。</span></p>
+      <button class="lbtn" id="cancelType" hidden><span data-l="en">Keep my current type</span><span data-l="zh">保持现在的类型</span></button>
+    </div>
+    <div id="stepLog">
+    <div class="typechip"><span id="typeChip"></span><button class="lbtn" id="changeType"><span data-l="en">← Change type from this month</span><span data-l="zh">← 从这个月起换类型</span></button></div>
     <div class="q"><i>2</i><span data-l="en">Mood</span><span data-l="zh">心情</span><em id="dateLabel"></em></div>
     <div class="opts" id="moods"></div>
     <div class="q"><i>3</i><span data-l="en">How strongly · lights on</span><span data-l="zh">有多强烈 · 亮几颗</span></div>
     <div class="opts three" id="levels"></div>
     <div class="row"><button class="lbtn" id="clear"><span data-l="en">Clear this day</span><span data-l="zh">清除这一天</span></button><span class="saved" id="saved" aria-live="polite"></span></div>
+    </div>
   </div>
   <div class="g-board"><div class="boardwrap">
     <div class="board" id="board" role="img"></div>
     <div class="bcap" id="bcap"></div>
     <div class="mix" id="mix"></div>
-    <div class="editor">
+    <div class="editor" id="editor">
       <div class="ed-top">
         <button class="ibtn" data-tool="view" aria-pressed="true"><span data-l="en">Light up</span><span data-l="zh">点亮</span></button>
         <button class="ibtn" data-tool="paint"><span data-l="en">Paint</span><span data-l="zh">画</span></button>
@@ -179,8 +197,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <span class="kicker"><span data-l="en">Live building</span><span data-l="zh">实时的楼</span></span>
   <h2><span data-l="en">Every day adds a layer</span><span data-l="zh">每天加一层</span></h2>
   <div class="build-grid">
-    <div class="panel"><h3><span id="bTitle"></span></h3><small class="bstat" id="bStat"></small><canvas id="monthCv" width="300" height="440"></canvas><p class="tiny"><span data-l="en">Each layer is your board, 5 mm tall. On a logged day, the beads behind its lit lights are swapped for that mood's bead colour. Pale layers are days not logged yet.</span><span data-l="zh">每一层就是你的板,高 5 mm。记了心情的那天,亮着的灯所在的豆换成这种心情的豆色。浅色的层是还没记的日子。</span></p></div>
-    <div class="panel"><h3><span><span data-l="en">My city this year</span><span data-l="zh">我的年度城市</span></span><button class="tbtn" id="demo" aria-pressed="false"></button></h3><canvas id="cityCv" width="760" height="440"></canvas><p class="tiny" id="cityStat"></p></div>
+    <div class="panel"><h3><span id="bTitle"></span></h3><small class="bstat" id="bStat"></small><div class="vwrap"><canvas id="monthCv" width="300" height="440"></canvas><div class="vctl" data-v="m"><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="reset" aria-label="Reset view">⟲</button></div></div><p class="tiny"><span data-l="en">Drag to turn it. Each layer is your board, 5 mm tall. On a logged day, the beads with a lit light behind them become beads in that light's colour; the rest stay as they are. Pale layers are days not logged yet.</span><span data-l="zh">拖动可以转动。每一层就是你的板,高 5 mm。记了心情的那天,亮着的灯所在的豆换成灯的颜色那个色号的豆,其余的豆不变。浅色的层是还没记的日子。</span></p></div>
+    <div class="panel"><h3><span><span data-l="en">My city this year</span><span data-l="zh">我的年度城市</span></span><button class="tbtn" id="demo" aria-pressed="false"></button></h3><div class="vwrap"><canvas id="cityCv" width="760" height="440"></canvas><div class="vctl" data-v="c"><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="reset" aria-label="Reset view">⟲</button></div></div><p class="tiny" id="cityStat"></p></div>
   </div>
 </div></section>
 
@@ -207,6 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <span><span data-l="en">Concept · 10 × 10 beads · 12 lights · 5 mm a layer</span><span data-l="zh">概念体验 · 10 × 10 拼豆 · 12 颗灯 · 每层 5 mm</span></span>
 </div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/showcase/lamp-core.js"></script>
 <script>
 'use strict';
@@ -257,15 +276,20 @@ function defaultPattern(type,m){
 function defaultLeds(type,m){const {q}=ring(m),p=defaultPattern(type,m),g=groupOf(type).bead;return Object.fromEntries(MOODS.map(md=>{const c0=md.side*Math.PI/2,off=v=>{let t=Math.abs(v.ang-c0);return Math.min(t,2*Math.PI-t);};
   const list=[...q[md.side]].sort((a,b)=>off(a)-off(b)),pick=list.filter(c=>p[c.i]===g).concat(list.filter(c=>p[c.i]!==g));return [md.id,pick.slice(0,3).map(c=>c.i)];}));}
 
-let st={type:'INFJ',months:{},entries:{}},sel=dateKey(0,1),demo=false;
+let st={type:'',months:{},entries:{}},sel=dateKey(0,1),demo=false,picking=false,previewType='';
+st.mtypes={};
+// The type a month uses: the latest change at or before that month, else the first type picked.
+function typeOf(m){for(let k=m;k>=0;k--)if(st.mtypes[k])return st.mtypes[k];return st.type||'INFJ';}
+const T=(m=selM())=>(previewType&&m>=selM()&&nextChange(m)===nextChange(selM()))?previewType:typeOf(m);
+function nextChange(m){for(let k=m+1;k<12;k++)if(st.mtypes[k])return k;return 12;}
 function cleanMonth(v){if(!v||!Array.isArray(v.pattern)||v.pattern.length!==N)return null;const pattern=v.pattern.map(c=>PAL.has(c)?c:null),leds={},used=new Set();for(const md of MOODS){leds[md.id]=[];for(const i of (Array.isArray(v.leds?.[md.id])?v.leds[md.id]:[]).slice(0,3)){if(Number.isInteger(i)&&i>=0&&i<N&&pattern[i]&&!used.has(i)){used.add(i);leds[md.id].push(i);}}}return {pattern,leds};}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||typeof s!=='object')return;if(ALLTYPES.includes(s.type))st.type=s.type;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||typeof s!=='object')return;if(ALLTYPES.includes(s.type))st.type=s.type;if(s.mtypes&&typeof s.mtypes==='object')for(let m=1;m<12;m++)if(ALLTYPES.includes(s.mtypes[m]))st.mtypes[m]=s.mtypes[m];
   if(s.months&&typeof s.months==='object')for(let m=0;m<12;m++){const c=cleanMonth(s.months[m]);if(c)st.months[m]=c;}
   if(s.entries&&typeof s.entries==='object')for(const [k,v] of Object.entries(s.entries)){if(!/^2027-\d\d-\d\d$/.test(k))continue;const mo=Number(k.slice(5,7)),d=Number(k.slice(8));if(mo<1||mo>12||d<1||d>daysIn(mo-1))continue;if(v&&moodOf(v.mood)&&[1,2,3].includes(v.level))st.entries[k]={mood:v.mood,level:v.level};}}catch(e){}}
 let ok=true;function save(){try{localStorage.setItem(KEY,JSON.stringify({version:2,year:YEAR,...st}));ok=true;}catch(e){ok=false;}}
 load();
 const selM=()=>Number(sel.slice(5,7))-1,selD=()=>Number(sel.slice(8));
-function monthOf(m){return st.months[m]||{pattern:defaultPattern(st.type,m),leds:defaultLeds(st.type,m)};}
+function monthOf(m){return st.months[m]||{pattern:defaultPattern(T(m),m),leds:defaultLeds(T(m),m)};}
 function ensureCustom(m){if(!st.months[m])st.months[m]=JSON.parse(JSON.stringify(monthOf(m)));return st.months[m];}
 function entryOf(k){if(demo){const n=Number(k.slice(5,7))*41+Number(k.slice(8));return {mood:MOODS[(n*7+Math.floor(n/5))%4].id,level:1+(n*5)%3};}return st.entries[k]||null;}
 const cur=()=>entryOf(sel);
@@ -292,8 +316,8 @@ function frame(){
   raf=still.matches?0:requestAnimationFrame(frame);
 }
 function renderBoard(){cancelAnimationFrame(raf);paintBoard();frame();
-  const e=cur(),m=selM(),md=monthOf(m),g=groupOf(st.type);
-  $('bcap').innerHTML=`<span><b>${st.type}</b> · ${g.id} ${L(...g.name)}${st.months[m]?L(' · your design',' · 自己设计'):''}</span><span>${L(MON_EN[m]+' '+selD(),`${m+1} 月 ${selD()} 日`)} · ${e?`${L(...moodOf(e.mood).name)} · ${e.level}/3`:L('no mood yet','还没记心情')}</span>`;
+  const e=cur(),m=selM(),md=monthOf(m),g=groupOf(T());
+  $('bcap').innerHTML=`<span><b>${T()}</b> · ${g.id} ${L(...g.name)}${st.months[m]?L(' · your design',' · 自己设计'):''}</span><span>${L(MON_EN[m]+' '+selD(),`${m+1} 月 ${selD()} 日`)} · ${e?`${L(...moodOf(e.mood).name)} · ${e.level}/3`:L('no mood yet','还没记心情')}</span>`;
   const md2=e&&moodOf(e.mood),li=md2&&md.leds[md2.id][0];
   if(e&&li!=null){const bead=md.pattern[li],mix=hex(CORE.transmit(bead,CORE.hexToRgb(md2.light).map(v=>v/255)));
     $('mix').innerHTML=`<span class="sw"><i style="background:${bead}"></i>${L(beadName(bead)+' bead',beadName(bead)+'豆')}</span>×<span class="sw"><i style="background:${md2.light}"></i>${L(md2.name[0]+' light',md2.name[1]+'的灯')}</span>=<span class="sw"><i style="background:${mix}"></i>${mix}</span>`;}
@@ -322,8 +346,19 @@ $('board').addEventListener('pointerdown',e=>{const p=e.target.closest('.px');if
 $('board').addEventListener('pointermove',e=>{if(!drag)return;const p=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.px');if(p)applyCell(Number(p.dataset.i));});
 const stop=()=>{if(drag){drag=false;endEdit();}};
 $('board').addEventListener('pointerup',stop);$('board').addEventListener('pointercancel',stop);
-function undo(){const a=undoStack.pop();if(!a)return;restore(a.m,a.before);redoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
-function redo(){const a=redoStack.pop();if(!a)return;restore(a.m,a.after);undoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
+const typeSnap=()=>JSON.stringify({type:st.type,mtypes:st.mtypes,months:st.months});
+function typeRestore(x){const o=JSON.parse(x);st.type=o.type;st.mtypes=o.mtypes;st.months=o.months;}
+// Pick a type from month m onward (until the next month that has its own change). Own designs keep the user's edits;
+// beads and lights still as the old type drew them follow the new type.
+function setTypeFrom(m,t){const before=typeSnap(),old=Array.from({length:12},(_,k)=>typeOf(k));
+  if(!st.type){st.type=t;}else if(m===0){st.type=t;delete st.mtypes[0];}else st.mtypes[m]=t;
+  for(let k=1;k<12;k++)if(st.mtypes[k]&&st.mtypes[k]===typeOf(k-1))delete st.mtypes[k];
+  if(st.type&&st.mtypes[0])delete st.mtypes[0];
+  for(let k=0;k<12;k++){const nt=typeOf(k);if(nt===old[k]||!st.months[k])continue;const c=st.months[k],op=defaultPattern(old[k],k),np=defaultPattern(nt,k),ol=defaultLeds(old[k],k),nl=defaultLeds(nt,k);
+    c.pattern=c.pattern.map((v,i)=>v===op[i]?np[i]:v);for(const md of MOODS)if(JSON.stringify(c.leds[md.id])===JSON.stringify(ol[md.id]))c.leds[md.id]=nl[md.id].filter(i=>c.pattern[i]);}
+  const after=typeSnap();if(after!==before){undoStack.push({kind:'type',before,after});redoStack=[];}save();}
+function undo(){const a=undoStack.pop();if(!a)return;if(a.kind==='type'){typeRestore(a.before);redoStack.push(a);save();renderAll();return;}restore(a.m,a.before);redoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
+function redo(){const a=redoStack.pop();if(!a)return;if(a.kind==='type'){typeRestore(a.after);undoStack.push(a);save();renderAll();return;}restore(a.m,a.after);undoStack.push(a);sel=dateKey(a.m,a.m===selM()?selD():1);save();renderAll();}
 $('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z'||/input|textarea/i.test(e.target.tagName))return;e.preventDefault();e.shiftKey?redo():undo();});
 $('reset').addEventListener('click',()=>{const m=selM();if(!st.months[m])return;beginEdit();delete st.months[m];endEdit();});
@@ -353,10 +388,12 @@ document.addEventListener('click',e=>{
 const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
 const pale=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.28+233*.72).toString(16).padStart(2,'0')).join('');
 // Layers for a month: one per day up to the last logged (or selected) day.
+// A logged day's layer: only the beads with a lit light behind them change, to a bead in that mood's light colour.
+function layerGlow(md,e){const mo=moodOf(e.mood),over={};for(const i of md.leds[mo.id].slice(0,e.level))if(md.pattern[i])over[i]=mo.light;return over;}
 function monthLayers(m,toSel){
   const md=monthOf(m);let H=0;for(let d=1;d<=daysIn(m);d++)if(entryOf(dateKey(m,d)))H=d;const Hlog=H;if(toSel&&m===selM())H=Math.max(H,selD());
   const layers=[];let logged=0,beads=0;const solid=md.pattern.filter(Boolean).length;
-  for(let d=1;d<=H;d++){const e=entryOf(dateKey(m,d)),over={};if(e){logged++;const mo=moodOf(e.mood);md.leds[mo.id].slice(0,e.level).forEach(i=>over[i]=mo.bead);}layers.push({e,over});if(d<=Hlog)beads+=solid;}
+  for(let d=1;d<=H;d++){const e=entryOf(dateKey(m,d));let over={};if(e){logged++;over=layerGlow(md,e);}layers.push({e,over});if(d<=Hlog)beads+=solid;}
   return {md,layers,logged,beads,H:Hlog};
 }
 function drawStack(ctx,ml,ox,oy,a,b,c,hi){
@@ -373,22 +410,58 @@ function drawStack(ctx,ml,ox,oy,a,b,c,hi){
     const top=ml.layers[H-1],tc=top.over[i]||pat[i];poly([[x,y,H],[x+1,y,H],[x+1,y+1,H],[x,y+1,H]],top.e?tc:pale(tc));}
 }
 function fitCanvas(cv,w,h){const r=Math.min(2,window.devicePixelRatio||1);if(cv.width!==w*r){cv.width=w*r;cv.height=h*r;}const ctx=cv.getContext('2d');ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);return ctx;}
+// ---- 3D viewers (three.js), with the flat drawing as a fallback ----
+const HAS3D=(()=>{try{return !!window.THREE&&!!document.createElement('canvas').getContext('webgl');}catch(e){return false;}})();
+function makeViewer(cv,opt){
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0xa9a69e,.9));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(-.5,1,.7);scene.add(sun);
+  const cam=new THREE.PerspectiveCamera(28,1,.1,3000),bead=new THREE.CylinderGeometry(.46,.46,.96,12),box=new THREE.BoxGeometry(1,1,1);
+  const v={yaw:opt.yaw,pitch:opt.pitch,zoom:1,interacted:false,visible:true,R:10,target:new THREE.Vector3(),owner:[],plateOwner:[],onPick:opt.onPick};
+  let beads=null,plates=null,raf=0;const col=new THREE.Color(),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1);
+  function grow(cur,geo,n){if(cur&&cur.instanceMatrix.count>=n)return cur;if(cur){scene.remove(cur);cur.dispose&&cur.dispose();}const cap=Math.max(64,Math.ceil(n*1.3)),mm=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff}),cap);mm.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mm.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3).fill(1),3);scene.add(mm);return mm;}
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  function draw(){size();const d=v.R/Math.sin(cam.fov*Math.PI/360)*v.zoom/Math.min(1,cam.aspect*.9),cp=Math.cos(v.pitch);
+    cam.position.set(v.target.x+d*cp*Math.sin(v.yaw),v.target.y+d*Math.sin(v.pitch),v.target.z+d*cp*Math.cos(v.yaw));cam.lookAt(v.target);r.render(scene,cam);}
+  function loop(){raf=0;if(!opt.auto||v.interacted||still.matches||!v.visible)return;v.yaw+=.0035;draw();raf=requestAnimationFrame(loop);}
+  v.set=(list,pl,bd)=>{beads=grow(beads,bead,list.length);plates=grow(plates,box,pl.length);
+    list.forEach((b,k)=>{m4.makeTranslation(b.x,b.y+.48,b.z);beads.setMatrixAt(k,m4);beads.setColorAt(k,col.set(b.c));});beads.count=list.length;
+    pl.forEach((p,k)=>{m4.compose(new THREE.Vector3(p.x,-.15,p.z),q,new THREE.Vector3(p.w,.3,p.d));plates.setMatrixAt(k,m4);plates.setColorAt(k,col.set(p.c));});plates.count=pl.length;
+    for(const mm of [beads,plates]){mm.instanceMatrix.needsUpdate=true;if(mm.instanceColor)mm.instanceColor.needsUpdate=true;}
+    v.owner=list.map(b=>b.m);v.plateOwner=pl.map(p=>p.m);v.target.set(bd.cx,Math.min(bd.h,bd.h*.45+1),bd.cz);v.R=Math.max(6,Math.hypot(bd.w,bd.d,bd.h*.8)/2);
+    draw();if(!raf)raf=requestAnimationFrame(loop);};
+  let down=null;
+  cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,moved:0};cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down.moved+=Math.abs(dx)+Math.abs(dy);down.x=e.clientX;down.y=e.clientY;v.yaw-=dx*.009;v.pitch=Math.max(.1,Math.min(1.4,v.pitch+dy*.007));v.interacted=true;draw();});
+  cv.addEventListener('pointerup',e=>{const d=down;down=null;if(!d||d.moved>6||!v.onPick)return;const rc=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-rc.left)/rc.width*2-1,y:-(e.clientY-rc.top)/rc.height*2+1},cam);
+    const h=ray.intersectObjects([beads,plates].filter(Boolean))[0];if(h&&h.instanceId!=null){const m=(h.object===beads?v.owner:v.plateOwner)[h.instanceId];if(m!=null)v.onPick(m);}});
+  cv.addEventListener('pointercancel',()=>{down=null;});
+  v.zoomBy=f=>{v.zoom=f?Math.max(.45,Math.min(2.4,v.zoom*f)):1;if(!f){v.yaw=opt.yaw;v.pitch=opt.pitch;}v.interacted=true;draw();};
+  new ResizeObserver(()=>draw()).observe(cv);
+  new IntersectionObserver(es=>{v.visible=es[0].isIntersecting;if(v.visible&&!raf)raf=requestAnimationFrame(loop);}).observe(cv);
+  return v;
+}
+let VM=null,VC=null;
+function beadsFor(ml,ox,oz,m){const out=[],p=ml.md.pattern;ml.layers.forEach((L_,k)=>{for(let i=0;i<N;i++){if(!p[i])continue;const c0=L_.over[i]||p[i];out.push({x:ox+i%S-4.5,y:k,z:oz+Math.floor(i/S)-4.5,c:L_.e?c0:pale(c0),m});}});return out;}
 function renderMonthBuilding(){
-  const m=selM(),ml=monthLayers(m,true),ctx=fitCanvas($('monthCv'),300,440);
-  drawStack(ctx,ml,150,440-18-2*S*6.25,12.5,6.25,8.4,false);
+  const m=selM(),ml=monthLayers(m,true);
+  if(HAS3D){VM=VM||makeViewer($('monthCv'),{yaw:-.75,pitch:.5,auto:true});VM.set(beadsFor(ml,0,0,m),[{x:0,z:0,w:10.6,d:10.6,c:'#DCDCD6',m}],{cx:0,cz:0,w:10,d:10,h:Math.max(ml.layers.length,6)});}
+  else{const ctx=fitCanvas($('monthCv'),300,440);drawStack(ctx,ml,150,440-18-2*S*6.25,12.5,6.25,8.4,false);}
   $('bTitle').textContent=L(`${MON_EN[m]} building`,`${m+1} 月的楼`);
   $('bStat').textContent=L(`${ml.logged} logged · ${ml.H*MM} mm · ${ml.beads.toLocaleString()} beads`,`已记 ${ml.logged} 天 · ${ml.H*MM} mm · ${ml.beads.toLocaleString()} 颗豆`);
 }
 function renderCity(){
-  const ctx=fitCanvas($('cityCv'),760,440);let logged=0,beads=0,tallest=0;
-  const spots=Array.from({length:12},(_,m)=>({m,gx:(m%4)*13,gy:Math.floor(m/4)*13})).sort((p,q)=>p.gx+p.gy-q.gx-q.gy);
-  const a=6.4,b=3.2,c=2.9;
-  for(const s of spots){const ml=monthLayers(s.m,false);logged+=ml.logged;beads+=ml.beads;tallest=Math.max(tallest,ml.H*MM);
-    drawStack(ctx,ml,380+(s.gx-s.gy)*a-30,150+(s.gx+s.gy)*b-60,a,b,c,s.m===selM());
+  let logged=0,beads=0,tallest=0;const all=[],plates=[],mls=[];
+  for(let m=0;m<12;m++){const ml=monthLayers(m,false);mls.push(ml);logged+=ml.logged;beads+=ml.beads;tallest=Math.max(tallest,ml.H*MM);}
+  if(HAS3D){
+    for(let m=0;m<12;m++){const ox=(m%4-1.5)*13,oz=(Math.floor(m/4)-1)*13;all.push(...beadsFor(mls[m],ox,oz,m));plates.push({x:ox,z:oz,w:11.4,d:11.4,c:m===selM()?'#8CC9D4':'#DCDCD6',m});}
+    VC=VC||makeViewer($('cityCv'),{yaw:-.6,pitch:.62,auto:true,onPick:m=>{sel=dateKey(m,1);renderAll();}});
+    VC.set(all,plates,{cx:0,cz:0,w:50,d:37,h:Math.max(8,tallest/MM)});
+  }else{
+    const ctx=fitCanvas($('cityCv'),760,440),a=6.4,b=3.2,c=2.9;
+    const spots=Array.from({length:12},(_,m)=>({m,gx:(m%4)*13,gy:Math.floor(m/4)*13})).sort((p,q)=>p.gx+p.gy-q.gx-q.gy);
+    for(const sp of spots)drawStack(ctx,mls[sp.m],380+(sp.gx-sp.gy)*a-30,150+(sp.gx+sp.gy)*b-60,a,b,c,sp.m===selM());
   }
-  ctx.font='600 10px Consolas,monospace';ctx.textAlign='center';
-  for(const s of spots){const ox=380+(s.gx-s.gy)*a-30,oy=150+(s.gx+s.gy)*b-60;ctx.fillStyle=s.m===selM()?'#1F8FA6':'#6B7079';ctx.fillText(pad(s.m+1),ox,oy+2*S*b+13);}
-  $('cityStat').textContent=L(`${logged}/365 days · tallest ${tallest} mm · ${beads.toLocaleString()} beads in all${demo?' · sample moods':''}. Click a building's month in the calendar below to open it.`,`${logged}/365 天 · 最高 ${tallest} mm · 共 ${beads.toLocaleString()} 颗豆${demo?' · 示例心情':''}。在下面的日历里点一天,就能打开那个月的楼。`);
+  $('cityStat').textContent=L(`${logged}/365 days · tallest ${tallest} mm · ${beads.toLocaleString()} beads in all${demo?' · sample moods':''}.${HAS3D?' Drag to turn the city; click a building to open its month.':''}`,`${logged}/365 天 · 最高 ${tallest} mm · 共 ${beads.toLocaleString()} 颗豆${demo?' · 示例心情':''}。${HAS3D?'拖动可以转动城市,点一栋楼打开那个月。':''}`);
 }
 let buildRaf=0;function scheduleBuild(){if(buildRaf)return;buildRaf=requestAnimationFrame(()=>{buildRaf=0;renderMonthBuilding();});}
 
@@ -396,7 +469,7 @@ let buildRaf=0;function scheduleBuild(){if(buildRaf)return;buildRaf=requestAnima
 function monthSvg(m){const p=monthOf(m).pattern;let r='';for(let i=0;i<N;i++)if(p[i])r+=`<circle cx="${i%S+.5}" cy="${Math.floor(i/S)+.5}" r=".44" fill="${p[i]}"/>`;return `<svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" fill="#4A4E57"/>${r}</svg>`;}
 function renderControls(){
   const e=cur();
-  $('types').innerHTML=GROUPS.map(g=>g.types.map(t=>`<button class="ty" data-type="${t}" aria-pressed="${t===st.type}"><i style="background:${g.bead}"></i>${t}</button>`).join('')).join('');
+  $('types').innerHTML=GROUPS.map(g=>g.types.map(t=>`<button class="ty" data-type="${t}" aria-pressed="${t===typeOf(selM())}"><i style="background:${g.bead}"></i>${t}</button>`).join('')).join('');
   $('moods').innerHTML=MOODS.map(m=>`<button class="opt" data-mood="${m.id}" aria-pressed="${e?.mood===m.id}" ${demo?'disabled':''}><i class="dot" style="background:${m.light};box-shadow:0 0 10px ${m.light}88"></i><span>${L(...m.name)}<small>${rhythm(m)}</small></span></button>`).join('');
   const lc=e?moodOf(e.mood).light:'#9CA1AA';
   $('levels').innerHTML=[1,2,3].map(n=>`<button class="opt lv" data-level="${n}" aria-pressed="${e?.level===n}" ${e&&!demo?'':'disabled'}><span class="pips">${[1,2,3].map(k=>`<span style="${k<=n?`background:${lc}`:''}"></span>`).join('')}</span>${n}</button>`).join('');
@@ -412,17 +485,30 @@ function renderMonths(){let total=0;
     return `<article class="month"><header class="mhead">${monthSvg(m)}<span class="mnum">${pad(m+1)}</span><span class="mname">${MON_EN[m]}<br>${L(['Circle','Triangle','Square','Diamond'][Math.floor(m/3)],MON_ZH[m]+'月')}</span><span class="mcount">${n}/${daysIn(m)}</span></header><div class="week">${(L('MTWTFSS','一二三四五六日')).split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${ds.join('')}</div></article>`;}).join('');
   $('calStatus').textContent=L(`${total}/365 days logged`,`已记录 ${total}/365 天`);
 }
-function renderAll(){renderControls();renderEditor();toolHint();renderBoard();renderMonthBuilding();renderCity();renderMonths();}
+function renderStep(){const choosing=!st.type||picking;$('stepType').hidden=!choosing;$('stepLog').hidden=choosing;$('editor').hidden=choosing;$('cancelType').hidden=!st.type;
+  if(st.type){const m=selM(),t=typeOf(m),g=groupOf(t);let a=m;while(a>0&&typeOf(a-1)===t)a--;const z=nextChange(m)-1;
+    const span=a===0&&z===11?L('all year','全年'):a===z?L(MON_EN[a],`${a+1} 月`):L(`${MON_EN[a]}–${MON_EN[z]}`,`${a+1}–${z+1} 月`);
+    $('typeChip').innerHTML=`<i style="background:${g.bead}"></i>${t}<small>${g.id} ${L(...g.name)} · ${span}</small>`;
+    $('typeQ').innerHTML=L(`Pick the type for <b>${MON_EN[m]}</b> onward`,`选 <b>${m+1} 月</b>起的人格类型`);}}
+function renderAll(){renderStep();renderControls();renderEditor();toolHint();renderBoard();renderMonthBuilding();renderCity();renderMonths();}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-type],[data-mood],[data-level],[data-date],#clear,#demo');if(!b)return;
+  const b=e.target.closest('[data-type],[data-mood],[data-level],[data-date],#clear,#demo,#changeType,#cancelType');if(!b)return;
   if(b.id==='demo'){demo=!demo;if(demo)tool='view';renderAll();return;}
-  if(b.dataset.type){st.type=b.dataset.type;save();renderAll();return;}
+  if(b.dataset.type){setTypeFrom(selM(),b.dataset.type);picking=false;previewType='';save();renderAll();$('stepLog').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'nearest'});return;}
+  if(b.id==='changeType'){picking=true;tool='view';renderAll();return;}
+  if(b.id==='cancelType'){picking=false;previewType='';renderAll();return;}
   if(b.dataset.date){sel=b.dataset.date;renderAll();const r=$('board').getBoundingClientRect();if(r.bottom<60||r.top>innerHeight)$('board').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'});return;}
   if(demo)return;
   if(b.id==='clear'){delete st.entries[sel];save();renderAll();return;}
   if(b.dataset.mood){if(tool!=='view')tool='view';st.entries[sel]={mood:b.dataset.mood,level:cur()?.level||2};save();renderAll();return;}
   if(b.dataset.level&&cur()){st.entries[sel]={...cur(),level:Number(b.dataset.level)};save();renderAll();}
 });
+const setPreview=t=>{if(previewType===t)return;previewType=t;renderBoard();scheduleBuild();};
+$('types').addEventListener('pointerover',e=>{const b=e.target.closest('[data-type]');if(b)setPreview(b.dataset.type);});
+$('types').addEventListener('focusin',e=>{const b=e.target.closest('[data-type]');if(b)setPreview(b.dataset.type);});
+$('types').addEventListener('pointerleave',()=>{if(previewType){previewType='';renderBoard();scheduleBuild();}});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;const v=z.closest('.vctl').dataset.v==='m'?VM:VC;if(!v)return;v.zoomBy({in:.8,out:1.25,reset:0}[z.dataset.zoom]);});
+if(!HAS3D)document.querySelectorAll('.vctl').forEach(x=>x.hidden=true);
 window.addEventListener('mb:lang',renderAll);
 still.addEventListener?.('change',renderBoard);
 renderAll();
