@@ -19,9 +19,11 @@
     const root = document.documentElement;
     root.dataset.lang = lang;
     root.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = TITLE[lang];
+    // A page can carry its own title/description: <html data-title-en data-title-zh data-desc-en data-desc-zh>.
+    const suf = lang === "zh" ? "Zh" : "En";
+    document.title = root.dataset["title" + suf] || TITLE[lang];
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = DESC[lang];
+    if (meta) meta.content = root.dataset["desc" + suf] || DESC[lang];
     window.dispatchEvent(new CustomEvent("mb:lang", { detail: lang }));
   }
   window.MBLang = { get: () => lang, set: (v) => { if (LANGS.includes(v) && v !== lang) { save(v); apply(v); } } };
