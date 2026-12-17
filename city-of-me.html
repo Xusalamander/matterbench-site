@@ -538,6 +538,10 @@ $('types').addEventListener('focusin',e=>{const b=e.target.closest('[data-type]'
 $('types').addEventListener('pointerleave',()=>{if(previewType){previewType='';renderBoard();scheduleBuild();}});
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;const v=z.closest('.vctl').dataset.v==='m'?VM:VC;if(!v)return;v.zoomBy({in:.8,out:1.25,reset:0}[z.dataset.zoom]);});
 if(!HAS3D)document.querySelectorAll('.vctl').forEach(x=>x.hidden=true);
+// On one-column screens the board sits above the steps, so move the editor (step 3) to after step 2.
+const oneCol=matchMedia('(max-width:860px)'),edHome=$('editor').parentNode,edNext=$('editor').nextSibling;
+function placeEditor(){if(oneCol.matches)$('stepLog').after($('editor'));else edHome.insertBefore($('editor'),edNext);}
+placeEditor();oneCol.addEventListener('change',placeEditor);
 window.addEventListener('mb:lang',renderAll);
 still.addEventListener?.('change',renderBoard);
 renderAll();
