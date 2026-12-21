@@ -142,6 +142,59 @@ h1 b{color:var(--lime);font-weight:850}
 .btn-dl{margin-top:8px;align-self:flex-start;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px var(--font)}
 .btn-dl:disabled{background:#fff;color:var(--text-2);border-color:var(--line)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.review{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rv-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.rv-head h3{margin:0;font-size:18px;margin-right:auto}
+.rv-tabs{display:flex;gap:4px;background:var(--paper);border-radius:999px;padding:3px}
+.rv-tabs button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:600 13px var(--font);color:var(--text-2)}
+.rv-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rv-title{font:700 12px var(--mono);color:var(--teal);margin:0 0 8px}
+.rv-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rv-stat{background:var(--paper);border-radius:10px;padding:7px 11px;font-size:13px;color:var(--text-2)}.rv-stat b{color:var(--ink);font-size:15px;margin-right:4px}
+.rv-stat i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.rv-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:0 0 12px}
+.rv-months span{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--mono);color:var(--text-2)}
+.rv-months i{width:100%;height:22px;border-radius:6px;background:var(--paper)}
+.rv-body p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:var(--ink)}.rv-body p.rv-q{font-weight:650}
+.rv-body p.care{font-size:13.5px;color:var(--text-2)}
+.rv-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.rv-tile{background:var(--paper);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+.rv-tile b{font:800 24px var(--font);color:var(--ink);line-height:1.1;grid-column:-2}.rv-tile b small{font-size:13px;color:var(--text-2);font-weight:600}
+.rv-tile span{font-size:12px;color:var(--text-2);grid-column:-2}.rv-tile .rv-ring{grid-row:1/3;width:38px;height:38px}
+.rv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.rv-side{display:flex;flex-direction:column;gap:12px}
+.rv-panel{border:1px solid var(--line);border-radius:14px;padding:14px}.rv-panel h4{margin:0 0 10px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);display:flex;align-items:center;gap:6px}.rv-panel h4.mt{margin-top:16px}
+.rv-panel h4 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rv-cols>.rv-panel,.rv-side>.rv-panel{margin:0}.review>.rv-panel,#rvBody>.rv-panel{margin-bottom:12px}
+.rv-mix{display:flex;gap:2px;height:18px}.rv-mix i{border-radius:4px;min-width:6px}
+.rv-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:12.5px;color:var(--text-2)}.rv-legend b{color:var(--ink)}
+.rv-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rv-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px}
+.rv-cal .hd{font:600 10.5px var(--mono);color:var(--text-2);text-align:center}
+.rv-cal .dc{position:relative;aspect-ratio:1;border-radius:6px;background:var(--paper);display:flex;align-items:flex-end}
+.rv-cal .dc{overflow:hidden}.rv-cal .dc i{position:absolute;left:0;right:0;bottom:0;border-radius:5px 5px 0 0}
+.rv-cal .dc em{position:absolute;left:4px;top:2px;font:600 9.5px var(--mono);font-style:normal;color:var(--text-2)}.rv-cal .dc em{z-index:1}
+.rv-cap{margin:8px 0 0;font-size:12px;color:var(--text-2)}
+.rv-hb{display:grid;grid-template-columns:64px 1fr 40px;gap:8px;align-items:center;font-size:12.5px;color:var(--text-2);margin-bottom:6px}.rv-hb b{color:var(--ink);text-align:right}
+.rv-hb .tr{height:10px;background:var(--paper);border-radius:4px;overflow:hidden}.rv-hb .tr i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.rv-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:80px}
+.rv-wk span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.rv-wk i{width:100%;border-radius:4px 4px 0 0;min-height:3px}.rv-wk em{font:600 10.5px var(--mono);font-style:normal;color:var(--text-2)}
+.rv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rv-card{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:12px 14px}
+.rv-card>i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:3px}
+.rv-card strong{display:block;font-size:14px;margin-bottom:3px}.rv-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.rv-card.rvq{background:var(--ink)}.rv-card.rvq strong{color:var(--lime)}.rv-card.rvq p{color:#EDEDE8;font-weight:600}
+.rv-card.care{background:#fff;border:1px dashed var(--line)}
+.rv-empty{display:flex;align-items:center;gap:12px}.rv-empty .rv-ring{width:44px;height:44px;flex:none}.rv-empty p{margin:0;color:var(--text-2)}
+.rv-year{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:170px;margin-top:10px}
+.rv-year .yc{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;height:100%;min-width:0}
+.rv-year .stack{display:flex;flex-direction:column-reverse;gap:2px;min-height:2px;background:var(--paper);border-radius:4px 4px 0 0;overflow:hidden}
+.rv-year .stack i{display:block;min-height:2px}
+.rv-year em{font:600 10.5px var(--mono);font-style:normal;color:var(--text-2);text-align:center}.rv-year em.tag{font-size:9.5px;color:var(--ink);min-height:12px;white-space:nowrap;overflow:visible}
+.rv-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rv-path span{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:5px 11px;font:700 13px var(--mono)}
+.rv-path span i{width:10px;height:10px;border-radius:50%}.rv-path small{font:500 11px var(--font);color:var(--text-2)}.rv-path b{color:var(--text-2)}
+@media(max-width:720px){.rv-tiles{grid-template-columns:1fr 1fr}.rv-cols{grid-template-columns:minmax(0,1fr)}.rv-year em.tag{font-size:8px}}
+.rv-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.rv-foot .btn-dl{margin:0}.rv-note{font-size:12.5px;color:var(--text-2);flex:1;min-width:220px}
 .badge{border:1px dashed var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--text-2)}
 .badge.got{border-style:solid;border-color:var(--teal);color:var(--ink);background:#E8F4F6}
 @media(max-width:860px){.rw-grid{grid-template-columns:1fr}}
@@ -352,10 +405,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <h2><span data-l="en">Keep logging, and it adds up</span><span data-l="zh">坚持记,它会一点点长出来</span></h2>
   <div class="rw-grid">
     <div class="rw"><b class="rw-n" id="rwDay"></b><h3><span data-l="en">Every day · a layer</span><span data-l="zh">每天 · 一层</span></h3><p><span data-l="en">That day's board, lit by your moods, stacks onto the month's building.</span><span data-l="zh">那天的板被你的心情点亮,叠到这个月的楼上。</span></p></div>
-    <div class="rw"><b class="rw-n" id="rwMonth"></b><h3><span data-l="en">Every month · a bead sheet</span><span data-l="zh">每月 · 一张拼豆图纸</span></h3><p><span data-l="en">Every day's board on one page, with a bead count by colour, so you can make the month with real 5 mm beads.</span><span data-l="zh">一页上是这个月每一天的板,附每种颜色要几颗豆,可以照着用真实 5 mm 拼豆做出来。</span></p><button class="btn-dl" id="dlSheet"></button></div>
+    <div class="rw"><b class="rw-n" id="rwMonth"></b><h3><span data-l="en">Every month · a bead sheet</span><span data-l="zh">每月 · 一张拼豆图纸</span></h3><p><span data-l="en">Every day's board on one page, with a bead count by colour, so you can make the month with real 5 mm beads. Plus a monthly review that takes your type into account.</span><span data-l="zh">一页上是这个月每一天的板,附每种颜色要几颗豆,可以照着用真实 5 mm 拼豆做出来。另有一份结合你人格类型的月度复盘。</span></p><button class="btn-dl" id="dlSheet"></button></div>
     <div class="rw"><b class="rw-n" id="rwYear"></b><h3><span data-l="en">The whole year · your city</span><span data-l="zh">一整年 · 你的城市</span></h3><p><span data-l="en">Twelve buildings, one for each month. Save a poster of your city with your year in numbers.</span><span data-l="zh">十二栋楼,每月一栋。把你的城市和这一年的数字存成一张海报。</span></p><button class="btn-dl" id="dlPoster"></button></div>
   </div>
   <div class="badges" id="badges"></div>
+  <div class="review" id="review">
+    <div class="rv-head"><h3><span data-l="en">Your review</span><span data-l="zh">你的复盘</span></h3>
+      <div class="rv-tabs"><button data-rv="month" id="rvMonthBtn"></button><button data-rv="year"><span data-l="en">The year</span><span data-l="zh">全年</span></button></div></div>
+    <div id="rvBody"></div>
+    <div class="rv-foot"><button class="btn-dl" id="copyPrompt"></button>
+      <span class="rv-note" id="rvNote"><span data-l="en">This review is written by the page from your log, and nothing leaves your browser. For a longer one, copy the prompt and paste it into the AI chat you already use.</span><span data-l="zh">这份复盘是页面根据你的记录写的,不会把任何内容传出浏览器。想要更长的,可以复制提示词,粘贴到你常用的 AI 聊天里。</span></span></div>
+  </div>
 </div></section>
 
 <section class="build"><div class="wrap">
@@ -761,6 +821,94 @@ function cityPoster(){
   img.src=src;}
 $('dlSheet').addEventListener('click',()=>beadSheet(selM()));
 $('dlPoster').addEventListener('click',cityPoster);
+// ---- Monthly and yearly review: written on the page from the log; a prompt can be copied for an AI chat ----
+let rvScope='month';
+const WDL=()=>L(['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'],['周日','周一','周二','周三','周四','周五','周六']);
+const GROUP_NOTE={NT:['As an Analyst type, you may try to solve a feeling like a problem. Some feelings only need noticing.','作为分析者类型,你可能习惯把情绪当成问题去解决。有些情绪只需要被看见。'],
+  NF:['As a Diplomat type, you may carry other people’s moods as your own. Check which of these feelings were really yours.','作为外交者类型,你可能会把别人的情绪当成自己的。看看这些心情里,哪些真的属于你。'],
+  SJ:['As a Guardian type, steady routines may hold you up, and a broken routine may knock you more than you expect.','作为守护者类型,稳定的日常可能是你的支撑,日常被打乱时,影响也可能比你以为的大。'],
+  SP:['As an Explorer type, new things may lift you fast, and sameness may flatten you. Notice which days had something new in them.','作为探险者类型,新鲜事可能很快让你兴奋,一成不变则容易让你泄气。留意哪些日子里有新东西。']};
+const MOOD_NOTE={happy:['Happy led the way. Note what made those days good, so you can find more of it.','开心占了上风。记下那些好日子好在哪里,好多找一些。','What made your best day the best?','最好的那一天,好在哪里?'],
+  calm:['Calm led the way. Whatever kept things steady is worth protecting.','平静占了上风。让日子稳下来的那些东西,值得好好守住。','What kept you steady, and how can you keep it?','是什么让你稳住的?怎样留住它?'],
+  low:['Low led the way. Small, kind things for yourself count, and so does telling someone how you feel.','低落占了上风。对自己做的小小善意都算数,把感受告诉一个人也算。','What is one small thing that lifted a low day, even a little?','有哪件小事,哪怕一点点,让低落的一天好过了些?'],
+  anxious:['Anxious led the way. Try naming what it was about; a named worry often shrinks.','焦虑占了上风。试着说出它是关于什么的,说出来的担心往往会变小。','What was the worry underneath, and how much of it is in your hands?','焦虑底下的担心是什么?其中有多少是你能掌控的?']};
+function tallyOf(keys){const t={},days={};let logged=0,mixed=0,strong=0;for(const k of keys){const e=entryOf(k);if(!e)continue;logged++;const ms=moodsIn(e);if(ms.length>1)mixed++;if(ms.some(([,lv])=>lv===3))strong++;for(const [mo,lv] of ms){t[mo.id]=(t[mo.id]||0)+lv;days[mo.id]=(days[mo.id]||0)+1;}}
+  const lead=MOODS.filter(m=>t[m.id]).sort((a,b)=>days[b.id]-days[a.id]||t[b.id]-t[a.id])[0]||null;return {t,days,logged,mixed,strong,lead};}
+function longestRun(keys){let best=0,n=0;for(const k of keys){if(entryOf(k)){n++;best=Math.max(best,n);}else n=0;}return best;}
+const heavyShare=keys=>{let h=0,n=0;for(const k of keys){const e=entryOf(k);if(!e)continue;n++;const ms=moodsIn(e).reduce((a,[m,lv])=>(a[m.id]=lv,a),{});if((ms.low||0)+(ms.anxious||0)>(ms.happy||0)+(ms.calm||0))h++;}return n?{share:h/n,n,h}:null;};
+const monthKeys=m=>Array.from({length:daysIn(m)},(_,d)=>dateKey(m,d+1));
+const moodLine=(t,days)=>MOODS.filter(m=>days[m.id]).map(m=>L(`${m.name[0].toLowerCase()} ${days[m.id]} day${days[m.id]>1?'s':''}`,`${m.name[1]} ${days[m.id]} 天`)).join(L(', ','、'));
+const stat=(n,txt,col)=>`<span class="rv-stat">${col?`<i style="background:${col}"></i>`:''}<b>${n}</b>${txt}</span>`;
+// Charts use each mood's bead colour (darker than its light colour, so it reads on white); every mark also carries a label.
+const mc=id=>moodOf(id).bead;
+const tile=(big,small,extra='')=>`<div class="rv-tile">${extra}<b>${big}</b><span>${small}</span></div>`;
+const rvRing=(f)=>`<svg class="rv-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--paper)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(f*94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/></svg>`;
+function mixBar(T){const tot=MOODS.reduce((a,m)=>a+(T.days[m.id]||0),0);if(!tot)return '';
+  const segs=MOODS.filter(m=>T.days[m.id]);
+  return `<div class="rv-mix" role="img" aria-label="${segs.map(m=>`${L(...m.name)} ${T.days[m.id]}`).join(', ')}">${segs.map(m=>`<i style="flex:${T.days[m.id]};background:${mc(m.id)}" title="${L(...m.name)} · ${T.days[m.id]} ${L('days','天')}"></i>`).join('')}</div>
+  <div class="rv-legend">${segs.map(m=>`<span><i style="background:${mc(m.id)}"></i>${L(...m.name)} <b>${T.days[m.id]}</b>${L(' d',' 天')} · ${Math.round(T.days[m.id]/tot*100)}%</span>`).join('')}</div>`;}
+const cellBg=e=>{const ms=moodsIn(e);if(!ms.length)return '';const n=ms.reduce((a,[,lv])=>a+lv,0);let acc=0;return `linear-gradient(to top,${ms.map(([mo,lv])=>{const a=acc/n*100,b=(acc+=lv)/n*100;return `${mo.bead} ${a}% ${b}%`;}).join(',')})`;};
+function calGrid(m){const first=new Date(YEAR,m,1).getDay(),wd=L(['S','M','T','W','T','F','S'],['日','一','二','三','四','五','六']);
+  let h=wd.map(x=>`<span class="hd">${x}</span>`).join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=daysIn(m);d++){const k=dateKey(m,d),e=entryOf(k),lv=e?moodsIn(e).reduce((a,[,v])=>a+v,0):0;
+    h+=`<span class="dc ${e?'on':''}" title="${e?fmtDay(k):dayName(k)+' · '+L('not logged','未记录')}">${e?`<i style="background:${cellBg(e)};height:${40+lv/3*60}%"></i>`:''}<em>${d}</em></span>`;}
+  return `<div class="rv-cal">${h}</div><p class="rv-cap">${L('Each square is a day; colours show the moods that day, taller means more lights.','每格是一天;颜色是那天的心情,越高代表亮灯越多。')}</p>`;}
+const card=(dot,title,text,cls='')=>`<div class="rv-card ${cls}">${dot?`<i style="background:${dot}"></i>`:''}<div><strong>${title}</strong><p>${text}</p></div></div>`;
+function monthReview(m){
+  const keys=monthKeys(m),T=tallyOf(keys),type=typeOf(m),g=groupOf(type),done=fullMonth(m)&&!demo||demo;
+  const head=L(`${MON_EN[m]} 2027 · ${type}${done?'':` · so far`}`,`2027 年 ${m+1} 月 · ${type}${done?'':` · 进行中`}`);
+  if(T.logged<3)return {head,html:`<div class="rv-empty">${rvRing(T.logged/3)}<p>${L(`Log at least 3 days of ${MON_EN[m]} and your review appears here.`,`${m+1} 月记满 3 天,复盘就会出现在这里。`)}</p></div>`,ok:false};
+  const lead=T.lead,run=longestRun(keys);
+  const tiles=tile(`${T.logged}<small>/${keys.length}</small>`,L('days logged','天已记录'),rvRing(T.logged/keys.length))+tile(run,L('longest run','最长连续'))+tile(T.mixed,L('mixed-mood days','混合心情的天'))+tile(T.strong,L('days at full strength','心情最强的天'));
+  // first half vs second half
+  const a=heavyShare(keys.slice(0,15)),b=heavyShare(keys.slice(15));let half='';
+  if(a&&b&&a.n>=3&&b.n>=3){const d=b.share-a.share,msg=d<=-.2?L('Heavier days eased off.','沉重的日子变少了。'):d>=.2?L('Heavier days grew. What changed?','沉重的日子变多了,那时发生了什么?'):L('About the same in both halves.','前后半月差不多。');
+    const bar=(lab,x)=>`<div class="rv-hb"><span>${lab}</span><span class="tr"><i style="width:${Math.max(x.share*100,2)}%"></i></span><b>${Math.round(x.share*100)}%</b></div>`;
+    half=`<div class="rv-panel"><h4>${L('Heavier days (low or anxious led)','沉重的日子(低落或焦虑占上风)')}</h4>${bar(L('1–15','1–15 日'),a)}${bar(L(`16–${keys.length}`,`16–${keys.length} 日`),b)}<p class="rv-cap">${msg}</p></div>`;}
+  // weekday pattern for one mood
+  let week='';for(const id of ['low','anxious','happy','calm']){const c=[0,0,0,0,0,0,0];for(const k of keys){const e=entryOf(k);if(e&&e.moods[id])c[new Date(YEAR,m,Number(k.slice(8))).getDay()]++;}const mx=Math.max(...c);
+    if(mx>=3&&c.filter(v=>v===mx).length===1){const mo=moodOf(id),wd=L(['S','M','T','W','T','F','S'],['日','一','二','三','四','五','六']);
+      week=`<div class="rv-panel"><h4><i class="dot" style="background:${mc(id)}"></i>${L(`${mo.name[0]} by weekday`,`${mo.name[1]}出现在周几`)}</h4><div class="rv-wk">${c.map((v,k)=>`<span title="${WDL()[k]} · ${v}"><i style="height:${v/mx*100}%;background:${v===mx?mc(id):'var(--line)'}"></i><em>${wd[k]}</em></span>`).join('')}</div><p class="rv-cap">${L(`Most often on ${WDL()[c.indexOf(mx)]} (${mx}×).`,`最常在${WDL()[c.indexOf(mx)]}(${mx} 次)。`)}</p></div>`;break;}}
+  const cards=[];
+  let change='';if(m>0){const pv=tallyOf(monthKeys(m-1));if(pv.logged>=3&&pv.lead&&pv.lead.id!==lead.id)change=L(` Last month it was ${pv.lead.name[0].toLowerCase()}.`,`上个月是${pv.lead.name[1]}。`);}
+  cards.push(card(mc(lead.id),L(`${lead.name[0]} led, ${T.days[lead.id]} days`,`${lead.name[1]}最多,${T.days[lead.id]} 天`),L(MOOD_NOTE[lead.id][0],MOOD_NOTE[lead.id][1])+change));
+  cards.push(card(g.bead,`${type} · ${L(...g.name)}`,L(GROUP_NOTE[g.id][0],GROUP_NOTE[g.id][1])+(m>0&&typeOf(m-1)!==type?L(` You switched from ${typeOf(m-1)} this month.`,`这个月你从 ${typeOf(m-1)} 换了过来。`):'')));
+  cards.push(card('',L('A question for next month','留给下个月的问题'),L(MOOD_NOTE[lead.id][2],MOOD_NOTE[lead.id][3]),'rvq'));
+  const h=heavyShare(keys);if(h&&h.n>=7&&h.share>=.5)cards.push(card('',L('Take care','照顾好自己'),L('Low and anxious days outweighed the good ones for much of this month. If that keeps up, talking with someone you trust, or a professional, can really help.','这个月有一半以上的日子低落和焦虑压过了好心情。如果一直这样,和信任的人或专业人士聊聊,会很有帮助。'),'care'));
+  return {head,ok:true,html:`<div class="rv-tiles">${tiles}</div>
+    <div class="rv-cols"><div class="rv-panel"><h4>${L('Mood mix','心情构成')}</h4>${mixBar(T)}<h4 class="mt">${L('Day by day','逐日')}</h4>${calGrid(m)}</div>
+    <div class="rv-side">${half}${week}</div></div><div class="rv-cards">${cards.join('')}</div>`};}
+function yearReview(){
+  const T=tallyOf(ALLDAYS),full=Array.from({length:12},(_,k)=>fullMonth(k)).filter(Boolean).length,head=L(`2027 · ${T.logged}/365 days`,`2027 年 · ${T.logged}/365 天`);
+  if(T.logged<7)return {head,ok:false,html:`<div class="rv-empty">${rvRing(T.logged/7)}<p>${L('Log at least a week and your year review appears here.','记满一周,全年复盘就会出现在这里。')}</p></div>`};
+  const per=Array.from({length:12},(_,m)=>({m,...tallyOf(monthKeys(m)),h:heavyShare(monthKeys(m))}));
+  const ok=per.filter(x=>x.h&&x.h.n>=5);let br=null,hv=null;if(ok.length>=2){br=[...ok].sort((a,b)=>a.h.share-b.h.share)[0];hv=[...ok].sort((a,b)=>b.h.share-a.h.share)[0];if(br.m===hv.m)br=hv=null;}
+  const types=[];for(let m=0;m<12;m++){const t=typeOf(m);if(!types.length||types[types.length-1].t!==t)types.push({t,m});}
+  const tiles=tile(`${T.logged}<small>/365</small>`,L('days logged','天已记录'),rvRing(T.logged/365))+tile(`${full}<small>/12</small>`,L('buildings finished','栋楼完成'))+tile(longestRun(ALLDAYS),L('longest streak','最长连续'))+tile(types.length,L(types.length>1?'types this year':'type all year',types.length>1?'种人格类型':'种人格类型(全年)'));
+  const cols=per.map(x=>{const tot=MOODS.reduce((a,mo)=>a+(x.days[mo.id]||0),0),tag=br&&x.m===br.m?L('lightest','最轻松'):hv&&x.m===hv.m?L('heaviest','最沉重'):'';
+    return `<span class="yc" title="${L(MON_EN[x.m],`${x.m+1} 月`)} · ${x.logged} ${L('days','天')}${tot?' · '+MOODS.filter(mo=>x.days[mo.id]).map(mo=>`${L(...mo.name)} ${x.days[mo.id]}`).join(', '):''}"><em class="tag">${tag}</em><span class="stack" style="height:${x.logged/31*100}%">${MOODS.filter(mo=>x.days[mo.id]).map(mo=>`<i style="flex:${x.days[mo.id]};background:${mc(mo.id)}"></i>`).join('')}</span><em>${L(MON_EN[x.m][0],x.m+1)}</em></span>`;}).join('');
+  const legend=`<div class="rv-legend">${MOODS.map(mo=>`<span><i style="background:${mc(mo.id)}"></i>${L(...mo.name)}</span>`).join('')}</div>`;
+  const path=`<div class="rv-path">${types.map(x=>`<span><i style="background:${groupOf(x.t).bead}"></i>${x.t}<small>${L(MON_EN[x.m],`${x.m+1} 月`)}</small></span>`).join('<b>→</b>')}</div>`;
+  const cards=[card(mc(T.lead.id),L(`${T.lead.name[0]} led the year, ${T.days[T.lead.id]} days`,`全年${T.lead.name[1]}最多,${T.days[T.lead.id]} 天`),L(MOOD_NOTE[T.lead.id][0],MOOD_NOTE[T.lead.id][1])),
+    card('',L('A question for next year','留给明年的问题'),L('What do you want more of, and what do you want less of?','你想多一些什么,少一些什么?'),'rvq')];
+  return {head,ok:true,html:`<div class="rv-tiles">${tiles}</div>
+    <div class="rv-panel"><h4>${L('Month by month','逐月')}</h4>${legend}<div class="rv-year">${cols}</div><p class="rv-cap">${L('Height is days logged that month; colours are how many days each mood showed up.','高度是那个月记了几天;颜色是每种心情出现的天数。')}</p></div>
+    <div class="rv-cols"><div class="rv-panel"><h4>${L('Mood mix','心情构成')}</h4>${mixBar(T)}</div><div class="rv-panel"><h4>${L('Your types','你的人格类型')}</h4>${path}</div></div>
+    <div class="rv-cards">${cards.join('')}</div>`};}
+function renderReview(){const m=selM(),r=rvScope==='month'?monthReview(m):yearReview();
+  $('rvMonthBtn').textContent=L(MON_EN[m],`${m+1} 月`);document.querySelectorAll('[data-rv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rv===rvScope));
+  $('rvBody').innerHTML=`<p class="rv-title">${r.head}${demo?L(' · sample moods',' · 示例心情'):''}</p>${r.html}`;
+  $('copyPrompt').textContent=L('Copy a prompt for your AI','复制给 AI 的提示词');$('copyPrompt').disabled=!r.ok;}
+const fmtDay=k=>{const e=entryOf(k);return `${dayName(k)}: ${moodsIn(e).map(([mo,lv])=>`${L(mo.name[0].toLowerCase(),mo.name[1])} ${lv}`).join(', ')}`;};
+function reviewPrompt(){
+  const intro=L('This is my mood diary from City of Me. Each day I log up to 3 lights from four moods (happy, calm, low, anxious); the number is how many lights a mood got, from 1 to 3.','这是我在 City of Me 记的心情日记。每天最多 3 颗灯,来自四种心情(开心、平静、低落、焦虑);数字是这种心情亮了几颗灯,1 到 3。');
+  if(rvScope==='month'){const m=selM(),keys=monthKeys(m).filter(k=>entryOf(k));
+    return `${intro}\n${L(`Month: ${MON_EN[m]} 2027. My four-letter type this month: ${typeOf(m)}.`,`月份:2027 年 ${m+1} 月。这个月我的四位人格类型:${typeOf(m)}。`)}\n\n${keys.map(fmtDay).join('\n')}\n\n${L('Please write me a short, kind monthly reflection (about 200 words): patterns you notice, what seemed to help, one gentle suggestion for next month that suits my type, and one question to think about. Please don’t diagnose anything.','请帮我写一段简短、温和的月度复盘(约 300 字):你看到的规律、似乎有帮助的事、一条适合我人格类型的下个月小建议,再留一个值得想的问题。请不要做任何诊断。')}`;}
+  const lines=Array.from({length:12},(_,m)=>{const T=tallyOf(monthKeys(m));if(!T.logged)return null;return L(`${MON_EN[m]} (${typeOf(m)}): ${T.logged} days logged; ${moodLine(T.t,T.days)}; mixed days ${T.mixed}`,`${m+1} 月(${typeOf(m)}):记了 ${T.logged} 天;${moodLine(T.t,T.days)};混合心情 ${T.mixed} 天`);}).filter(Boolean);
+  return `${intro}\n${L('Here is my 2027, month by month, with my four-letter type for each month:','下面是我 2027 年每个月的情况,括号里是那个月我的四位人格类型:')}\n\n${lines.join('\n')}\n\n${L('Please write me a kind year-in-review (about 300 words): how the year moved, the lighter and heavier stretches, how my type changes might fit in, and two or three gentle intentions for next year. Please don’t diagnose anything.','请帮我写一段温和的年度复盘(约 500 字):这一年是怎么走过来的,轻松和沉重的阶段,人格类型的变化可能说明什么,再给明年两三个温和的小目标。请不要做任何诊断。')}`;}
+document.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{rvScope=b.dataset.rv;renderReview();}));
+$('copyPrompt').addEventListener('click',async()=>{const t=reviewPrompt();let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy');}catch(_){}a.remove();}
+  note(ok?L('Prompt copied. Paste it into the AI chat you use.','提示词已复制,粘贴到你常用的 AI 聊天里即可。'):L('Couldn’t copy. Your browser blocked the clipboard.','复制失败,浏览器不允许写入剪贴板。'));});
 // Open on the next day to log.
 {const nx=nextToLog();if(nx&&st.type)sel=nx;}
 const WD_EN=['SUN','MON','TUE','WED','THU','FRI','SAT'],WD_ZH=['日','一','二','三','四','五','六'];
@@ -811,7 +959,7 @@ $('wlSkip').addEventListener('click',()=>{$('welcome').hidden=true;markTour();})
 function markTourWelcome(){/* the step tour follows once a type is picked */}
 $('tourBtn').addEventListener('click',openWelcome);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('welcome').hidden){$('welcome').hidden=true;markTour();}else if(tourI>=0)endTour();});
-function renderAll(){renderStep();renderProgress();renderDayNav();renderControls();renderEditor();toolHint();renderBoard();renderMonthBuilding();renderCity();renderMonths();}
+function renderAll(){renderStep();renderProgress();renderDayNav();renderControls();renderEditor();toolHint();renderBoard();renderMonthBuilding();renderCity();renderMonths();renderReview();}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mood],[data-type],[data-date],[data-tab],#clear,#demo,#changeType,#cancelType');if(!b)return;
   if(b.dataset.tab){if(demo&&b.dataset.tab==='design')return;setTab(b.dataset.tab);renderAll();return;}
